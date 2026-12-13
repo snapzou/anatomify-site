@@ -147,13 +147,14 @@ function render(d) {
     return `<tr><td>${esc(ymLabel(m.month, true))}</td><td>${m.subs}<span class="m"> assinatura${m.subs === 1 ? '' : 's'}</span>${ref}</td><td>${brl(m.paid_at ? (m.paid_amount ?? m.amount) : m.amount)}</td><td>${st}</td></tr>`;
   }).join('');
 
-  // últimas assinaturas
+  // últimas assinaturas (por dia, a partir do relatório de resgates do App Store Connect)
   const rec = d.recent || [];
-  $('recent').innerHTML = rec.map(x => `<li><span>${dmy(x.date)} · ${x.store === 'PLAY_STORE' ? 'Google Play' : 'App Store'}</span><span class="st ${x.refunded ? 'ref' : 'ok'}">${x.refunded ? 'Reembolsada' : 'Válida'}</span></li>`).join('');
+  $('recent').innerHTML = rec.map(x => `<li><span>${dmy(x.date)}</span><span class="st ok">${x.count} assinatura${x.count === 1 ? '' : 's'}</span></li>`).join('');
   $('recent-empty').hidden = rec.length > 0;
 
-  const upd = new Date(d.generated_at);
-  $('d-updated').textContent = `Dados atualizados automaticamente a cada assinatura feita na loja. Consultado em ${upd.toLocaleDateString('pt-BR')} às ${upd.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.`;
+  $('d-updated').textContent = d.synced_through
+    ? `Dados do App Store Connect até ${dmy(d.synced_through)}. Atualizamos todo dia de manhã; a Apple libera os resgates com cerca de 1 dia de atraso.`
+    : 'A sincronização com o App Store Connect está sendo ativada. Os números aparecem aqui assim que o primeiro relatório chegar.';
 }
 
 // ---------- trocar senha ----------

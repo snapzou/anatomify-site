@@ -75,6 +75,7 @@ section{position:relative}
 .hero h1{font-size:clamp(46px,6.6vw,86px);letter-spacing:-.04em;line-height:.98;margin:18px 0 20px}
 .hero .lead{margin-bottom:28px}
 .proof{display:flex;flex-wrap:wrap;gap:8px}
+.chip img{width:18px;height:18px;object-fit:contain}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
 .fine{margin-top:14px;font-size:14px;color:var(--mute)}
 .stage{position:relative;height:clamp(500px,52vw,640px)}

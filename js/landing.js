@@ -31,7 +31,7 @@ const T = {
     title: 'Anatomify — learn anatomy like a game',
     desc: 'Human anatomy flashcards with XP, streaks and ranks. More than 2,500 structures across 8 body systems. Free to start on iPhone.',
     nav_how: 'How it works', nav_sys: 'Systems', nav_ranks: 'Ranks', nav_amb: 'Ambassadors', nav_faq: 'FAQ', nav_cta: 'Download', lang_label: 'Language',
-    proof_rating: '4.7 on the Brazilian App Store', proof_users: 'More than 1,800 students',
+    proof_rating: '4.7 on the App Store', proof_users: 'More than 1,800 students',
     hero_h1: 'Learn anatomy like a game.',
     hero_sub: 'Tap the structure, get the name right and earn XP. More than 2,500 structures across 8 body systems, from the skull to the nephron.',
     hero_free: 'Free to start, no card needed.', stk_streak: '7-day streak',
@@ -82,7 +82,7 @@ const T = {
     title: 'Anatomify — aprende anatomía jugando',
     desc: 'Flashcards de anatomía humana con XP, rachas y rangos. Más de 2.500 estructuras en 8 sistemas del cuerpo. Gratis para empezar en iPhone.',
     nav_how: 'Cómo funciona', nav_sys: 'Sistemas', nav_ranks: 'Rangos', nav_amb: 'Embajadores', nav_faq: 'Preguntas', nav_cta: 'Descargar', lang_label: 'Idioma',
-    proof_rating: '4,7 en la App Store de Brasil', proof_users: 'Más de 1.800 estudiantes',
+    proof_rating: '4,7 en la App Store', proof_users: 'Más de 1.800 estudiantes',
     hero_h1: 'Aprende anatomía jugando.',
     hero_sub: 'Toca la estructura, acierta el nombre y gana XP. Más de 2.500 estructuras en 8 sistemas del cuerpo, del cráneo a la nefrona.',
     hero_free: 'Gratis para empezar, sin tarjeta.', stk_streak: 'Racha de 7 días',
@@ -133,7 +133,7 @@ const T = {
     title: 'Anatomify — apprends l’anatomie en jouant',
     desc: 'Flashcards d’anatomie humaine avec XP, séries et grades. Plus de 2 500 structures dans 8 systèmes du corps. Gratuit pour commencer sur iPhone.',
     nav_how: 'Comment ça marche', nav_sys: 'Systèmes', nav_ranks: 'Grades', nav_amb: 'Ambassadeurs', nav_faq: 'FAQ', nav_cta: 'Télécharger', lang_label: 'Langue',
-    proof_rating: '4,7 sur l’App Store brésilien', proof_users: 'Plus de 1 800 étudiants',
+    proof_rating: '4,7 sur l’App Store', proof_users: 'Plus de 1 800 étudiants',
     hero_h1: 'Apprends l’anatomie en jouant.',
     hero_sub: 'Touche la structure, trouve le bon nom et gagne de l’XP. Plus de 2 500 structures dans 8 systèmes du corps, du crâne au néphron.',
     hero_free: 'Gratuit pour commencer, sans carte bancaire.', stk_streak: 'Série de 7 jours',
@@ -184,7 +184,7 @@ const T = {
     title: 'Anatomify — impara l’anatomia giocando',
     desc: 'Flashcard di anatomia umana con XP, serie e gradi. Oltre 2.500 strutture in 8 sistemi del corpo. Gratis per iniziare su iPhone.',
     nav_how: 'Come funziona', nav_sys: 'Sistemi', nav_ranks: 'Gradi', nav_amb: 'Ambasciatori', nav_faq: 'FAQ', nav_cta: 'Scarica', lang_label: 'Lingua',
-    proof_rating: '4,7 sull’App Store brasiliano', proof_users: 'Più di 1.800 studenti',
+    proof_rating: '4,7 sull’App Store', proof_users: 'Più di 1.800 studenti',
     hero_h1: 'Impara l’anatomia giocando.',
     hero_sub: 'Tocca la struttura, indovina il nome e guadagna XP. Oltre 2.500 strutture in 8 sistemi del corpo, dal cranio al nefrone.',
     hero_free: 'Gratis per iniziare, senza carta.', stk_streak: 'Serie di 7 giorni',
@@ -235,7 +235,7 @@ const T = {
     title: 'Anatomify — Anatomie spielerisch lernen',
     desc: 'Anatomie-Karteikarten mit XP, Serien und Rängen. Über 2.500 Strukturen in 8 Körpersystemen. Kostenlos starten auf dem iPhone.',
     nav_how: 'So funktioniert’s', nav_sys: 'Systeme', nav_ranks: 'Ränge', nav_amb: 'Botschafter', nav_faq: 'FAQ', nav_cta: 'Laden', lang_label: 'Sprache',
-    proof_rating: '4,7 im brasilianischen App Store', proof_users: 'Mehr als 1.800 Studierende',
+    proof_rating: '4,7 im App Store', proof_users: 'Mehr als 1.800 Studierende',
     hero_h1: 'Lerne Anatomie spielerisch.',
     hero_sub: 'Tippe auf die Struktur, nenne den richtigen Namen und sammle XP. Über 2.500 Strukturen in 8 Körpersystemen, vom Schädel bis zum Nephron.',
     hero_free: 'Kostenlos starten, ohne Kreditkarte.', stk_streak: '7-Tage-Serie',
@@ -287,12 +287,56 @@ const T = {
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-// ---------- idioma (mesma regra das páginas legais: ?lang= > idioma do navegador > pt) ----------
-function detectLang() {
+// ---------- idioma: ?lang= > escolha salva > país de onde a pessoa acessa > idioma do aparelho > inglês ----------
+const LANG_KEY = 'anatomify_lang', CC_KEY = 'anatomify_cc';
+const COUNTRY_LANGS = {
+  pt: ['BR', 'PT', 'AO', 'MZ', 'CV', 'GW', 'ST', 'TL'],
+  es: ['ES', 'MX', 'AR', 'CO', 'CL', 'PE', 'VE', 'EC', 'GT', 'CU', 'BO', 'DO', 'HN', 'PY', 'SV', 'NI', 'CR', 'PA', 'UY', 'PR', 'GQ'],
+  fr: ['FR', 'MC', 'SN', 'CI', 'CM', 'ML', 'BF', 'NE', 'TG', 'BJ', 'GA', 'CG', 'CD', 'MG', 'HT', 'RE', 'GP', 'MQ', 'GF', 'NC', 'PF'],
+  it: ['IT', 'SM', 'VA'],
+  de: ['DE', 'AT', 'LI'],
+};
+const MULTI = { CH: ['de', 'fr', 'it'], BE: ['fr'], LU: ['fr', 'de'], CA: ['en', 'fr'] };
+const ls = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento */ } },
+};
+function browserLangs() {
+  const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  return list.map(x => String(x).slice(0, 2).toLowerCase()).filter(l => LANGS.includes(l));
+}
+function langForCountry(cc) {
+  let cand = MULTI[cc];
+  if (!cand) cand = [Object.keys(COUNTRY_LANGS).find(l => COUNTRY_LANGS[l].includes(cc)) || 'en'];
+  return browserLangs().find(l => cand.includes(l)) || cand[0];
+}
+function urlLang() {
   const q = new URLSearchParams(location.search).get('lang');
-  if (q && LANGS.includes(q)) return q;
-  const nav = (navigator.language || 'pt').slice(0, 2).toLowerCase();
-  return LANGS.includes(nav) ? nav : 'pt';
+  return q && LANGS.includes(q) ? q : null;
+}
+function detectLang() {
+  const q = urlLang();
+  if (q) return q;
+  const saved = ls.get(LANG_KEY);
+  if (saved && LANGS.includes(saved)) return saved;
+  const cc = ls.get(CC_KEY);
+  if (cc) return langForCountry(cc);
+  return browserLangs()[0] || 'en';
+}
+// Descobre o país pela rede da Cloudflare (sem pedir permissão) e corrige o idioma se precisar.
+async function refineByCountry() {
+  if (urlLang() || ls.get(LANG_KEY)) return;
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 2500);
+    const txt = await fetch('/cdn-cgi/trace', { signal: ctl.signal, cache: 'no-store' }).then(r => r.ok ? r.text() : '');
+    clearTimeout(t);
+    const m = txt.match(/^loc=([A-Z]{2})$/m);
+    if (!m || m[1] === 'XX' || m[1] === 'T1') return;
+    ls.set(CC_KEY, m[1]);
+    const best = langForCountry(m[1]);
+    if (best !== lang) { lang = best; apply(lang); }
+  } catch (e) { /* sem rede ou bloqueado: fica o idioma do aparelho */ }
 }
 
 // Guarda o português que está no HTML para poder voltar a ele.
@@ -478,6 +522,7 @@ let lang = detectLang();
 const sel = document.getElementById('lang');
 if (sel) sel.addEventListener('change', () => {
   lang = sel.value;
+  ls.set(LANG_KEY, lang);
   try {
     const url = new URL(location.href);
     url.searchParams.set('lang', lang);
@@ -486,4 +531,5 @@ if (sel) sel.addEventListener('change', () => {
   apply(lang);
 });
 apply(lang);
+refineByCountry();
 }
