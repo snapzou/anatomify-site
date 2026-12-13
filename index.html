@@ -1,66 +1,281 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anatomify</title>
-  <meta name="description" content="Anatomify — Learn anatomy like a game.">
-  <link rel="stylesheet" href="/css/style.css">
-  <style>
-    .landing {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 80px 24px 40px;
-      text-align: center;
-      min-height: 60vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .landing h1 {
-      font-weight: 700;
-      font-size: 40px;
-      letter-spacing: 6px;
-      margin-bottom: 12px;
-    }
-    .landing p {
-      color: var(--ink-soft);
-      margin-bottom: 32px;
-    }
-    .landing .links {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .landing .links a {
-      padding: 12px 20px;
-      border-radius: 24px;
-      background: var(--ink);
-      color: var(--white);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-    }
-    .landing .links a.secondary {
-      background: var(--bg-soft);
-      color: var(--ink);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomify — aprenda anatomia jogando</title>
+<meta name="claude:search" content="Landing page do Anatomify, app de flashcards de anatomia humana com XP, ofensiva e patentes. Fundo creme, mascote Brainy (um cérebro rosa de jaleco azul) animado, telas do app, sistemas do corpo, patentes, programa de embaixadores e dúvidas frequentes. Parecido com sites de apps de estudo gamificados como Duolingo.">
+<meta name="description" content="Flashcards de anatomia humana com XP, ofensiva e patentes. Mais de 2.500 estruturas em 8 sistemas do corpo. Grátis para começar no iPhone.">
+<link rel="canonical" href="https://anatomify.app/">
+<meta name="theme-color" content="#FDF8E1">
+<meta name="apple-itunes-app" content="app-id=6783918139">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anatomify">
+<meta property="og:url" content="https://anatomify.app/">
+<meta property="og:title" content="Anatomify — aprenda anatomia jogando">
+<meta property="og:description" content="Flashcards de anatomia humana com XP, ofensiva e patentes. Mais de 2.500 estruturas em 8 sistemas do corpo.">
+<meta property="og:image" content="https://anatomify.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/landing.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Anatomify","operatingSystem":"iOS","applicationCategory":"EducationalApplication","url":"https://anatomify.app/","installUrl":"https://apps.apple.com/app/id6783918139","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
 </head>
-<body>
-  <main class="landing">
-    <h1>ANATOMIFY</h1>
-    <p>Learn anatomy like a game.</p>
-    <div class="links">
-      <a href="/privacy">Privacy</a>
-      <a href="/terms" class="secondary">Terms</a>
-      <a href="/support" class="secondary">Support</a>
+<body class="lang-pt">
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/" aria-label="Anatomify"><img src="assets/icon-96.webp" alt="" width="36" height="36"><span>Anatomify</span></a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#como-funciona" data-t="nav_how">Como funciona</a>
+      <a href="#sistemas" data-t="nav_sys">Sistemas</a>
+      <a href="#patentes" data-t="nav_ranks">Patentes</a>
+      <a href="#embaixadores" data-t="nav_amb" class="pt-only">Embaixadores</a>
+      <a href="#duvidas" data-t="nav_faq">Dúvidas</a>
+    </nav>
+    <label class="lang"><span class="sr" data-t="lang_label">Idioma</span><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+      <select id="lang">
+        <option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="it">IT</option><option value="de">DE</option>
+      </select>
+    </label>
+    <a class="btn" href="#baixar" data-t="nav_cta">Baixar</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <div class="proof">
+        <span class="chip"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z" fill="#F5B700"/></svg><span data-t="proof_rating">4,7 na App Store do Brasil</span></span>
+        <span class="chip" data-t="proof_users">Mais de 1.800 estudantes</span>
+      </div>
+      <h1 data-t="hero_h1">Aprenda anatomia jogando.</h1>
+      <p class="lead" data-t="hero_sub">Toque na estrutura, acerte o nome e ganhe XP. São mais de 2.500 estruturas em 8 sistemas do corpo, do crânio ao néfron.</p>
+      <div class="stores" data-stores></div>
+      <p class="fine" data-t="hero_free">Grátis para começar, sem cartão.</p>
     </div>
-  </main>
-  <footer class="footer">
-    <p>© 2026 Anatomify · <a href="mailto:hello@anatomify.app">hello@anatomify.app</a></p>
-  </footer>
+    <div class="stage" aria-hidden="true">
+      <div class="disc"></div>
+      <div class="phone hero-phone"><img data-screen="home" src="assets/screens/pt/home.webp" alt="" width="590" height="1279" fetchpriority="high"></div>
+      <div class="brainy hero-brainy" data-brainy></div>
+      <div class="stk stk-xp"><b>+92 XP</b></div>
+      <div class="stk stk-fire"><img src="assets/streak/purple.webp" alt="" width="22" height="22"><span data-t="stk_streak">7 dias de ofensiva</span></div>
+      <img class="tile tile-a" src="assets/systems/circulatorio.webp" alt="" width="240" height="240">
+      <img class="tile tile-b" src="assets/systems/esqueletico.webp" alt="" width="240" height="240">
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap">
+    <p id="mani" data-t="manifesto">Feito por estudantes de medicina que já passaram madrugadas decorando prancha. O Anatomify transforma o atlas em flashcards com XP, para o nome certo aparecer na hora da prova.</p>
+  </div>
+</section>
+
+<section class="how" id="como-funciona">
+  <div class="wrap">
+    <h2 data-t="how_h">Como uma sessão funciona</h2>
+    <div class="how-grid">
+      <div class="how-phone" aria-hidden="true">
+        <div class="phone">
+          <img class="on" data-screen="atlas" src="assets/screens/pt/atlas.webp" alt="" width="590" height="1279" loading="lazy">
+          <img data-screen="point" src="assets/screens/pt/point.webp" alt="" width="590" height="1279" loading="lazy">
+          <img data-screen="xp" src="assets/screens/pt/xp.webp" alt="" width="590" height="1279" loading="lazy">
+          <img data-screen="streak" src="assets/screens/pt/streak.webp" alt="" width="590" height="1279" loading="lazy">
+          <img data-screen="perf" src="assets/screens/pt/perf.webp" alt="" width="590" height="1279" loading="lazy">
+        </div>
+      </div>
+      <ol class="steps">
+        <li data-step="0"><span class="n">1</span><h3 data-t="s1_t">Escolha o que estudar</h3><p data-t="s1_d">Abra o atlas, escolha um sistema e um módulo. Ou misture módulos de sistemas diferentes numa sessão só.</p><div class="phone mini"><img data-screen="atlas" src="assets/screens/pt/atlas.webp" alt="" width="590" height="1279" loading="lazy"></div></li>
+        <li data-step="1"><span class="n">2</span><h3 data-t="s2_t">Aponte, escolha ou digite</h3><p data-t="s2_d">Três modos de flashcard sobre pranchas de verdade: múltipla escolha, aponte a estrutura na imagem ou digite o nome dela.</p><div class="phone mini"><img data-screen="point" src="assets/screens/pt/point.webp" alt="" width="590" height="1279" loading="lazy"></div></li>
+        <li data-step="2"><span class="n">3</span><h3 data-t="s3_t">Ganhe XP a cada acerto</h3><p data-t="s3_d">Cada sessão vira XP. Com a ofensiva ativa, os pontos chegam multiplicados.</p><div class="phone mini"><img data-screen="xp" src="assets/screens/pt/xp.webp" alt="" width="590" height="1279" loading="lazy"></div></li>
+        <li data-step="3"><span class="n">4</span><h3 data-t="s4_t">Não deixe a chama apagar</h3><p data-t="s4_d">Estude todo dia para manter a ofensiva. Aos 3, 7, 15 e 30 dias seguidos, a chama muda de cor.</p><div class="phone mini"><img data-screen="streak" src="assets/screens/pt/streak.webp" alt="" width="590" height="1279" loading="lazy"></div></li>
+        <li data-step="4"><span class="n">5</span><h3 data-t="s5_t">Volte nos seus erros</h3><p data-t="s5_d">O app guarda cada estrutura que você errou. Revise só elas até zerar a lista, e bata metas para ganhar XP extra.</p><div class="phone mini"><img data-screen="perf" src="assets/screens/pt/perf.webp" alt="" width="590" height="1279" loading="lazy"></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="systems" id="sistemas">
+  <div class="wrap">
+    <div class="sys-head">
+      <h2 data-t="sys_h">8 sistemas do corpo, num atlas só</h2>
+      <p class="lead" data-t="sys_sub">Comece de graça pela anatomia geral, pelo crânio, pelos músculos da face e pelo sistema nervoso. O Anatomify+ libera todo o resto.</p>
+    </div>
+    <dl class="nums">
+      <div><dt data-t="num1_v">2.500+</dt><dd data-t="num1_l">estruturas para identificar</dd></div>
+      <div><dt>175</dt><dd data-t="num2_l">pranchas anatômicas</dd></div>
+      <div><dt>3</dt><dd data-t="num3_l">modos de flashcard</dd></div>
+      <div><dt>6</dt><dd data-t="num4_l">idiomas</dd></div>
+    </dl>
+    <ul class="sys-grid">
+      <li><img src="assets/systems/geral.webp" alt="" width="240" height="240" loading="lazy"><span class="tag free" data-t="tag_free">Grátis</span><h3 data-t="sys_geral">Anatomia geral</h3><p data-t="sys_geral_d">Fundamentos, termos, regiões e movimentos anatômicos</p></li>
+      <li><img src="assets/systems/esqueletico.webp" alt="" width="240" height="240" loading="lazy"><span class="tag part" data-t="tag_part">Crânio grátis</span><h3 data-t="sys_esq">Sistema Esquelético</h3><p data-t="sys_esq_d">Ossos e estruturas do esqueleto</p></li>
+      <li><img src="assets/systems/muscular.webp" alt="" width="240" height="240" loading="lazy"><span class="tag part" data-t="tag_face">Face grátis</span><h3 data-t="sys_mus">Sistema Muscular</h3><p data-t="sys_mus_d">Músculos, tendões e movimentos do corpo</p></li>
+      <li><img src="assets/systems/nervoso.webp" alt="" width="240" height="240" loading="lazy"><span class="tag part" data-t="tag_ner">Geral grátis</span><h3 data-t="sys_ner">Sistema Nervoso</h3><p data-t="sys_ner_d">Cérebro, nervos e impulsos elétricos</p></li>
+      <li><img src="assets/systems/circulatorio.webp" alt="" width="240" height="240" loading="lazy"><span class="tag" >Anatomify+</span><h3 data-t="sys_cir">Sistema Circulatório</h3><p data-t="sys_cir_d">Coração, vasos sanguíneos e circulação</p></li>
+      <li><img src="assets/systems/respiratorio.webp" alt="" width="240" height="240" loading="lazy"><span class="tag">Anatomify+</span><h3 data-t="sys_res">Sistema Respiratório</h3><p data-t="sys_res_d">Pulmões e vias respiratórias</p></li>
+      <li><img src="assets/systems/digestorio.webp" alt="" width="240" height="240" loading="lazy"><span class="tag">Anatomify+</span><h3 data-t="sys_dig">Sistema Digestório</h3><p data-t="sys_dig_d">Órgãos e estruturas do trato digestório</p></li>
+      <li><img src="assets/systems/urinario.webp" alt="" width="240" height="240" loading="lazy"><span class="tag">Anatomify+</span><h3 data-t="sys_uri">Sistema Urinário</h3><p data-t="sys_uri_d">Rins e vias urinárias</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ranks" id="patentes">
+  <div class="wrap">
+    <div class="rk-head">
+      <h2 data-t="rk_h">Do Calouro à Lenda da Anatomia</h2>
+      <p class="lead" data-t="rk_sub">Seu XP sobe a sua patente. São 10 no total, e no ranking do seu grupo você vê quem da turma está na frente.</p>
+    </div>
+    <ol class="rk-row" tabindex="0" aria-label="Patentes">
+      <li><img src="assets/ranks/1.webp" alt="" width="220" height="220" loading="lazy"><b data-t="rank_1">Calouro</b><small>0 XP</small></li>
+      <li><img src="assets/ranks/2.webp" alt="" width="220" height="220" loading="lazy"><b data-t="rank_2">Monitor</b><small data-xp="2500">2.500 XP</small></li>
+      <li><img src="assets/ranks/3.webp" alt="" width="220" height="220" loading="lazy"><b data-t="rank_3">Acadêmico Clínico</b><small data-xp="10000">10.000 XP</small></li>
+      <li><img src="assets/ranks/4.webp" alt="" width="220" height="220" loading="lazy"><b data-t="rank_4">Interno de Plantão</b><small data-xp="25000">25.000 XP</small></li>
+      <li><img src="assets/ranks/5.webp" alt="" width="220" height="220" loading="lazy"><b data-t="rank_5">Médico Generalista</b><small data-xp="50000">50.000 XP</small></li>
+      <li><img src="assets/ranks/6.webp" alt="" width="220" height="220" loading="lazy"><b data-t="rank_6">Residente</b><small data-xp="80000">80.000 XP</small></li>
+      <li><img src="assets/ranks/7.webp" alt="" width="220" height="220" loading="lazy"><b data-t="rank_7">Especialista</b><small data-xp="120000">120.000 XP</small></li>
+      <li><img src="assets/ranks/8.webp" alt="" width="220" height="220" loading="lazy"><b data-t="rank_8">Doutor</b><small data-xp="160000">160.000 XP</small></li>
+      <li><img src="assets/ranks/9.webp" alt="" width="220" height="220" loading="lazy"><b data-t="rank_9">Preceptor Chefe</b><small data-xp="200000">200.000 XP</small></li>
+      <li><img src="assets/ranks/10.webp" alt="" width="220" height="220" loading="lazy"><b data-t="rank_10">Lenda da Anatomia</b><small data-xp="250000">250.000 XP</small></li>
+    </ol>
+    <div class="streaks">
+      <h3 data-t="str_h">A ofensiva muda de cor com os dias seguidos</h3>
+      <ul>
+        <li><img src="assets/streak/orange.webp" alt="" width="60" height="60" loading="lazy"><span><b data-t="str_1">1 dia</b><small data-t="str_1l">Iniciante</small></span></li>
+        <li><img src="assets/streak/red.webp" alt="" width="60" height="60" loading="lazy"><span><b data-t="str_3">3 dias</b><small data-t="str_3l">Em chamas</small></span></li>
+        <li><img src="assets/streak/purple.webp" alt="" width="60" height="60" loading="lazy"><span><b data-t="str_7">7 dias</b><small data-t="str_7l">Imparável</small></span></li>
+        <li><img src="assets/streak/blue.webp" alt="" width="60" height="60" loading="lazy"><span><b data-t="str_15">15 dias</b><small data-t="str_15l">Lendário</small></span></li>
+        <li><img src="assets/streak/rainbow.webp" alt="" width="60" height="60" loading="lazy"><span><b data-t="str_30">30 dias</b><small data-t="str_30l">Incrível</small></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="feats">
+  <div class="wrap">
+    <h2 data-t="ft_h">Feito para a rotina de quem tem prova</h2>
+    <ul class="ft-grid">
+      <li class="c1"><img src="assets/brainy/calendar.webp" alt="" loading="lazy"><h3 data-t="f1_t">Plano até a prova</h3><p data-t="f1_d">Conte quando é a sua prova e o Brainy monta um plano de estudos para você chegar lá.</p></li>
+      <li class="c2"><img src="assets/brainy/excited.webp" alt="" loading="lazy"><h3 data-t="f2_t">Grupos com a turma</h3><p data-t="f2_d">Crie um grupo, chame os colegas com um código e acompanhe o XP de cada um no ranking.</p></li>
+      <li class="c3"><img src="assets/brainy/biceps.webp" alt="" loading="lazy"><h3 data-t="f3_t">Metas que valem XP</h3><p data-t="f3_d">10, 50 e 100 flashcards; 7 e 30 dias de ofensiva. Cada meta batida rende XP extra.</p></li>
+      <li class="c4"><img src="assets/brainy/notification.webp" alt="" loading="lazy"><h3 data-t="f4_t">Lembretes do Brainy</h3><p data-t="f4_d">Um aviso no celular para você não perder a ofensiva do dia.</p></li>
+      <li class="c5"><img src="assets/brainy/reading.webp" alt="" loading="lazy"><h3 data-t="f5_t">Em 6 idiomas</h3><p data-t="f5_d">Português, inglês, espanhol, francês, italiano e alemão, com o nome de cada estrutura traduzido.</p></li>
+      <li class="c6"><img src="assets/brainy/flashcards.webp" alt="" loading="lazy"><h3 data-t="f6_t">Sua própria mistura</h3><p data-t="f6_d">Junte módulos de sistemas diferentes e revise tudo numa sessão só, na véspera da prova.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="amb pt-only" id="embaixadores">
+  <div class="wrap amb-in">
+    <img class="amb-img" src="assets/brainy/super.webp" alt="" loading="lazy">
+    <div>
+      <h2>Cria conteúdo de saúde? Seja embaixador do Anatomify.</h2>
+      <p class="lead">Para estudantes e criadores da área da saúde que querem indicar o app para quem os acompanha.</p>
+      <ul class="perks">
+        <li>Anatomify+ grátis durante o programa</li>
+        <li>Um código só seu, com 10% de desconto no plano anual para o seu público</li>
+        <li>Um pagamento por cada assinatura anual ativada com o seu código</li>
+        <li>Sem mínimo de posts e sem exclusividade</li>
+        <li>Um painel para acompanhar suas indicações mês a mês</li>
+      </ul>
+      <div class="amb-cta">
+        <button class="btn light" type="button" data-open-apply>Quero ser embaixador</button>
+        <a class="btn line" href="/embaixador/">Já sou embaixador</a>
+      </div>
+      <p class="amb-note">Dúvidas? Mande uma mensagem no Instagram <a href="https://www.instagram.com/anatomifyapp/" rel="noopener">@anatomifyapp</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="duvidas">
+  <div class="wrap faq-in">
+    <div class="faq-side">
+      <h2 data-t="faq_h">Dúvidas frequentes</h2>
+      <img src="assets/brainy/pointing.webp" alt="" loading="lazy">
+    </div>
+    <div class="faq-list">
+      <details open><summary data-t="q1">O Anatomify é grátis?</summary><p data-t="a1">Sim. Você baixa e estuda de graça a anatomia geral, o crânio, os músculos da face e o sistema nervoso, com XP, ofensiva, ranking e um grupo. O Anatomify+ é a assinatura que libera todos os sistemas e grupos ilimitados.</p></details>
+      <details><summary data-t="q2">Para quem é o app?</summary><p data-t="a2">Para quem estuda anatomia humana: medicina, enfermagem, fisioterapia, odontologia, biomedicina, educação física e outros cursos da saúde.</p></details>
+      <details><summary data-t="q3">Tem para Android?</summary><p data-t="a3" data-play>A versão Android está na reta final de testes e chega em breve ao Google Play. No iPhone, o app já está na App Store.</p></details>
+      <details><summary data-t="q4">Como cancelo a assinatura?</summary><p data-t="a4">A assinatura é gerenciada pela loja. No iPhone: Ajustes, toque no seu nome e depois em Assinaturas. No Android: Google Play, Pagamentos e assinaturas, Assinaturas. Apagar o app não cancela a assinatura.</p></details>
+      <details><summary data-t="q5">Como apago minha conta?</summary><p data-th="a5">No app, vá em Perfil e toque em Apagar conta. Seus dados são excluídos como explica a <a href="/privacy?lang=pt" data-legal="privacy">Política de Privacidade</a>.</p></details>
+      <details><summary data-t="q6">Esqueci minha senha. E agora?</summary><p data-t="a6">Na tela de entrar, toque em Esqueci minha senha. Você recebe um e-mail com o link para criar uma nova.</p></details>
+      <details><summary data-t="q7">Ainda precisa de ajuda?</summary><p data-th="a7">Escreva para <a href="mailto:hello@anatomify.app">hello@anatomify.app</a> ou veja a página de <a href="/support?lang=pt" data-legal="support">Suporte</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="baixar">
+  <div class="wrap end-in">
+    <img class="end-img" src="assets/brainy/celebrating.webp" alt="" loading="lazy">
+    <h2 data-t="end_h">Comece pelo crânio, de graça.</h2>
+    <p class="lead" data-t="end_d">Baixe o Anatomify e faça sua primeira sessão em poucos minutos.</p>
+    <div class="stores" data-stores></div>
+    <div class="qr"><img src="assets/qr-app.svg" alt="QR code para baixar o Anatomify" width="132" height="132" loading="lazy"><p data-t="qr_l">Aponte a câmera do celular para baixar</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="/"><img src="assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Anatomify</span></a>
+    <nav class="foot-links" aria-label="Links">
+      <a href="/privacy?lang=pt" data-legal="privacy" data-t="ft_privacy">Privacidade</a>
+      <a href="/terms?lang=pt" data-legal="terms" data-t="ft_terms">Termos</a>
+      <a href="/support?lang=pt" data-legal="support" data-t="ft_support">Suporte</a>
+      <a href="https://www.instagram.com/anatomifyapp/" rel="noopener">Instagram</a>
+      <a href="/embaixador/" class="pt-only">Área do embaixador</a>
+      <a href="mailto:hello@anatomify.app">hello@anatomify.app</a>
+    </nav>
+    <p class="copy" data-t="ft_copy">© 2026 Anatomify. Feito em Recife.</p>
+  </div>
+</footer>
+
+<dialog class="modal" id="apply" aria-labelledby="apply-h">
+  <div class="modal-in">
+    <button class="x" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <div data-step="form">
+      <h2 id="apply-h">Quero ser embaixador</h2>
+      <p class="lead">Conta um pouco sobre você. A gente lê cada inscrição e responde pelo e-mail ou Instagram que você deixar aqui.</p>
+      <form class="form" id="apply-form" novalidate>
+        <label class="full">Nome completo<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label class="at">Instagram<input name="instagram" autocomplete="off" autocapitalize="off" required maxlength="60" placeholder="seuperfil"></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+        <label>Curso<input name="course" list="courses" required maxlength="120" placeholder="Medicina"></label>
+        <label><span>Faculdade <small>(opcional)</small></span><input name="university" maxlength="160" placeholder="UPE, UFPE…"></label>
+        <label><span>Período <small>(opcional)</small></span><select name="semester"><option value="">Selecione</option><option>1º</option><option>2º</option><option>3º</option><option>4º</option><option>5º</option><option>6º</option><option>7º</option><option>8º</option><option>9º</option><option>10º</option><option>11º</option><option>12º</option><option>Já me formei</option></select></label>
+        <label><span>Seguidores no Instagram <small>(opcional)</small></span><select name="followers"><option value="">Selecione</option><option>Até 1 mil</option><option>1 a 5 mil</option><option>5 a 10 mil</option><option>10 a 50 mil</option><option>50 a 100 mil</option><option>Mais de 100 mil</option></select></label>
+        <label><span>WhatsApp <small>(opcional)</small></span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40" placeholder="(81) 9…"></label>
+        <label class="at"><span>TikTok <small>(opcional)</small></span><input name="tiktok" autocomplete="off" autocapitalize="off" maxlength="60"></label>
+        <label class="full"><span>Por que você quer ser embaixador? <small>(opcional)</small></span><textarea name="message" maxlength="1500"></textarea></label>
+        <label class="hp" aria-hidden="true">Site<input name="website" tabindex="-1" autocomplete="off"></label>
+        <datalist id="courses"><option>Medicina</option><option>Enfermagem</option><option>Fisioterapia</option><option>Odontologia</option><option>Biomedicina</option><option>Educação Física</option><option>Nutrição</option><option>Farmácia</option></datalist>
+        <div class="form-err" id="apply-err" hidden></div>
+        <div class="form-foot">
+          <p>Usamos esses dados só para avaliar sua inscrição e falar com você. Veja a <a href="/privacy?lang=pt">Política de Privacidade</a>.</p>
+          <button class="btn" type="submit">Enviar inscrição</button>
+        </div>
+      </form>
+    </div>
+    <div class="done" data-step="done" hidden>
+      <img src="assets/brainy/celebrating.webp" alt="" loading="lazy">
+      <h2>Inscrição enviada!</h2>
+      <p>Obrigado! A gente vai ler com carinho e te responder pelo e-mail ou Instagram que você informou.</p>
+      <button class="btn" type="button" data-close>Fechar</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/landing.js"></script>
 </body>
 </html>
