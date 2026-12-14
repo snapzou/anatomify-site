@@ -36,7 +36,7 @@
       <p class="lead">Entre com o usuário e a senha que a equipe do Anatomify te enviou.</p>
       <label>Usuário<input name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
       <label>Senha
-        <span class="pw"><input name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw>Mostrar</button></span>
+        <span class="pw"><input name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="../assets/show.webp" alt="" width="22" height="22"></button></span>
       </label>
       <p class="msg err" id="login-err" hidden></p>
       <button class="btn" type="submit">Entrar</button>
@@ -107,8 +107,8 @@
         <details class="pwchange">
           <summary>Trocar minha senha</summary>
           <form id="pw-form" novalidate>
-            <label>Senha atual<input name="old" type="password" autocomplete="current-password" required></label>
-            <label><span>Nova senha <small>(mínimo 8 caracteres)</small></span><input name="new" type="password" autocomplete="new-password" minlength="8" required></label>
+            <label>Senha atual<span class="pw"><input name="old" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="../assets/show.webp" alt="" width="22" height="22"></button></span></label>
+            <label><span>Nova senha <small>(mínimo 8 caracteres)</small></span><span class="pw"><input name="new" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="../assets/show.webp" alt="" width="22" height="22"></button></span></label>
             <p class="msg" id="pw-msg" hidden></p>
             <button class="btn" type="submit">Salvar nova senha</button>
           </form>

@@ -26,8 +26,9 @@ input:focus{outline:none;border-color:var(--ink)}
 .login-card .lead{font-size:16px}
 .login-card .btn{width:100%;min-height:52px;font-size:17px}
 .pw{position:relative;display:block}
-.pw input{padding-right:96px}
-.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--cream);border-radius:10px;font:600 13px Lexend,sans-serif;padding:8px 10px;min-height:36px;cursor:pointer}
+.pw input{padding-right:56px}
+.eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:transparent;border-radius:10px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.eye img{width:22px;height:22px;opacity:.75}
 @media (max-width:820px){.login-in{grid-template-columns:minmax(0,1fr)}.login-art{max-width:220px}}
 
 /* painel */

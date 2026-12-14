@@ -53,7 +53,7 @@ document.querySelectorAll('[data-toggle-pw]').forEach(b => b.addEventListener('c
   const i = b.parentElement.querySelector('input');
   const show = i.type === 'password';
   i.type = show ? 'text' : 'password';
-  b.textContent = show ? 'Ocultar' : 'Mostrar';
+  b.querySelector('img').src = show ? '../assets/hide.webp' : '../assets/show.webp';
   b.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
 }));
 lf.addEventListener('submit', async e => {
