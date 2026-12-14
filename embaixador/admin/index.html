@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin dos embaixadores — Anatomify</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FDF8E1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/css/landing.css">
+<link rel="stylesheet" href="/css/embaixador.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="/"><img class="brain" src="/assets/logo-brain.webp" alt="" width="40" height="34"><span>Anatomify</span></a>
+    <span class="nav-tag">Admin dos embaixadores</span>
+    <button class="btn ghost" type="button" id="refresh" hidden>Atualizar</button>
+    <button class="btn ghost" type="button" id="logout" hidden>Sair</button>
+  </div>
+</header>
+
+<main>
+
+<!-- primeiro acesso: escolher a senha -->
+<section class="login" id="v-setup" hidden>
+  <div class="wrap login-in solo">
+    <form class="card login-card" id="setup-form" novalidate>
+      <h1>Crie sua senha</h1>
+      <p class="lead">Este link é de uso único. A senha fica guardada criptografada: nem a equipe consegue vê-la depois.</p>
+      <label><span>Nova senha <small>(mínimo 10 caracteres)</small></span>
+        <span class="pw"><input name="p1" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="/assets/show.webp" alt="" width="22" height="22"></button></span>
+      </label>
+      <label>Repita a senha
+        <span class="pw"><input name="p2" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="/assets/show.webp" alt="" width="22" height="22"></button></span>
+      </label>
+      <p class="msg err" id="setup-err" hidden></p>
+      <button class="btn" type="submit">Salvar e entrar</button>
+    </form>
+  </div>
+</section>
+
+<!-- login -->
+<section class="login" id="v-login" hidden>
+  <div class="wrap login-in solo">
+    <form class="card login-card" id="login-form" novalidate>
+      <h1>Admin</h1>
+      <p class="lead">Acesso restrito à equipe do Anatomify.</p>
+      <label>E-mail<input name="email" type="email" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+      <label>Senha
+        <span class="pw"><input name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="/assets/show.webp" alt="" width="22" height="22"></button></span>
+      </label>
+      <p class="msg err" id="login-err" hidden></p>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </div>
+</section>
+
+<!-- painel -->
+<section class="dash" id="v-dash" hidden>
+  <div class="wrap">
+    <div class="hello">
+      <div>
+        <h1>Embaixadores</h1>
+        <p class="lead" id="sync-line"></p>
+      </div>
+      <button class="btn" type="button" id="new-amb">Novo embaixador</button>
+    </div>
+    <p class="msg err" id="sync-err" hidden></p>
+
+    <dl class="kpis">
+      <div><dt id="k-month">0</dt><dd>assinaturas com código neste mês</dd></div>
+      <div><dt id="k-total">0</dt><dd>assinaturas com código no total</dd></div>
+      <div class="next"><dt id="k-owed">—</dt><dd id="k-owed-l">a pagar</dd></div>
+      <div><dt id="k-active">0</dt><dd>embaixadores ativos</dd></div>
+    </dl>
+
+    <div class="card">
+      <h2>A pagar</h2>
+      <div class="scroll"><table class="tbl" id="t-pay">
+        <thead><tr><th>Embaixador</th><th>Mês das assinaturas</th><th class="num">Assin.</th><th class="num">Valor</th><th>Prazo</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="empty" id="pay-empty" hidden>Nada a pagar agora.</p>
+    </div>
+
+    <div class="card">
+      <h2>Embaixadores e códigos</h2>
+      <div class="scroll"><table class="tbl" id="t-amb">
+        <thead><tr><th>Embaixador</th><th>Código</th><th>País</th><th class="num">Este mês</th><th class="num">Total</th><th class="num">A receber</th><th class="num">Já pago</th><th>Última assinatura</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="empty" id="amb-empty" hidden>Nenhum embaixador cadastrado.</p>
+      <div id="unassigned" hidden>
+        <h3>Códigos usados sem embaixador cadastrado</h3>
+        <p class="small">Estes códigos tiveram assinaturas, mas ainda não estão ligados a nenhuma conta. Cadastre o embaixador com o mesmo código para as assinaturas aparecerem no painel dele.</p>
+        <ul class="chips" id="unassigned-list"></ul>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Últimas assinaturas com código</h2>
+        <ul class="recent" id="recent"></ul>
+        <p class="empty" id="recent-empty" hidden>Nenhuma assinatura com código nos últimos 4 meses.</p>
+      </div>
+      <div class="card">
+        <h2>Inscrições pelo site</h2>
+        <div id="apps"></div>
+        <p class="empty" id="apps-empty" hidden>Nenhuma inscrição ainda.</p>
+      </div>
+    </div>
+
+    <details class="card pwchange">
+      <summary>Trocar a senha do admin</summary>
+      <form id="pw-form" novalidate>
+        <label>Senha atual<span class="pw"><input name="old" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="/assets/show.webp" alt="" width="22" height="22"></button></span></label>
+        <label><span>Nova senha <small>(mínimo 10 caracteres)</small></span><span class="pw"><input name="new" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="/assets/show.webp" alt="" width="22" height="22"></button></span></label>
+        <p class="msg" id="pw-msg" hidden></p>
+        <button class="btn" type="submit">Salvar nova senha</button>
+      </form>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<!-- cadastrar / editar embaixador -->
+<dialog class="modal" id="dlg-amb" aria-labelledby="amb-h">
+  <div class="modal-in">
+    <button class="x" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <div data-step="form">
+      <h2 id="amb-h">Novo embaixador</h2>
+      <form class="form" id="amb-form" novalidate>
+        <label class="full">Nome<input name="name" required maxlength="120"></label>
+        <label><span>Usuário <small>(login dele)</small></span><input name="username" required maxlength="40" autocapitalize="off" spellcheck="false" placeholder="nome.sobrenome"></label>
+        <label><span>Código <small>(igual ao da App Store)</small></span><input name="code" required maxlength="20" autocapitalize="characters" spellcheck="false" placeholder="NOME10"></label>
+        <label>País<select name="country" id="f-country"></select></label>
+        <label><span>Moeda <small>(do pagamento)</small></span><input name="currency" required maxlength="3" autocapitalize="characters" placeholder="BRL"></label>
+        <label><span>Valor por assinatura anual</span><input name="fee" type="number" min="0" step="0.01" required value="10"></label>
+        <label><span>Pagar quantos meses depois <small>(padrão 2)</small></span><input name="lag" type="number" min="0" max="6" step="1" value="2"></label>
+        <label><span>Início do programa <small>(opcional)</small></span><input name="starts_on" type="date"></label>
+        <label><span>Fim do programa <small>(opcional)</small></span><input name="ends_on" type="date"></label>
+        <label class="check full"><input name="active" type="checkbox" checked> Conta ativa (desmarque para bloquear o login dele)</label>
+        <div class="form-err" id="amb-err" hidden></div>
+        <div class="form-foot"><p></p><button class="btn" type="submit">Salvar</button></div>
+      </form>
+    </div>
+    <div class="done" data-step="cred" hidden>
+      <h2 id="cred-h">Conta criada</h2>
+      <p>Envie estes dados para o embaixador. A senha só aparece agora; se perder, é só gerar outra.</p>
+      <pre class="cred" id="cred-text"></pre>
+      <div class="cred-actions"><button class="btn" type="button" id="cred-copy">Copiar mensagem</button><button class="btn ghost" type="button" data-close>Fechar</button></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- marcar como pago -->
+<dialog class="modal small" id="dlg-pay" aria-labelledby="pay-h">
+  <div class="modal-in">
+    <button class="x" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <h2 id="pay-h">Marcar como pago</h2>
+    <p class="lead" id="pay-what"></p>
+    <form class="form" id="pay-form" novalidate>
+      <label><span>Valor pago <small id="pay-cur"></small></span><input name="amount" type="number" min="0" step="0.01" required></label>
+      <label>Data do pagamento<input name="paid_at" type="date" required></label>
+      <label class="full"><span>Observação <small>(opcional)</small></span><input name="note" maxlength="200" placeholder="PIX, transferência…"></label>
+      <div class="form-err" id="pay-err" hidden></div>
+      <div class="form-foot"><p></p><button class="btn" type="submit">Confirmar pagamento</button></div>
+    </form>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/js/admin.js"></script>
+</body>
+</html>

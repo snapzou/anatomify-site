@@ -88,6 +88,9 @@ try { localStorage.removeItem(TOKEN_KEY); } catch (e) { /* versões antigas guar
 function store(v) { try { if (v) sessionStorage.setItem(TOKEN_KEY, v); else sessionStorage.removeItem(TOKEN_KEY); } catch (e) { /* sem armazenamento */ } }
 function stored() { try { return sessionStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
 let token = stored();
+// Aberto pelo admin ("Ver como ele"): sessão só de leitura, válida por 30 minutos.
+const viewTok = (location.hash.match(/^#view=([a-f0-9]{64})$/) || [])[1];
+if (viewTok) { token = viewTok; store(token); history.replaceState(null, '', location.pathname + location.search); }
 
 async function rpc(fn, args) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
@@ -165,6 +168,14 @@ async function load() {
 }
 
 function render(d) {
+  let ro = document.getElementById('ro-banner');
+  if (d.readonly && !ro) {
+    ro = document.createElement('p'); ro.id = 'ro-banner'; ro.className = 'msg';
+    ro.textContent = 'Visualização do admin: você está vendo o painel exatamente como este embaixador vê. Só leitura, expira em 30 minutos.';
+    document.querySelector('#v-dash .wrap').prepend(ro);
+  }
+  const pwc = document.querySelector('.pwchange');
+  if (pwc) pwc.hidden = !!d.readonly;
   CUR = /^[A-Z]{3}$/.test(d.currency || '') ? d.currency : 'BRL';
   const r2 = document.querySelector('[data-t="r2"]');
   if (r2 && d.country && d.country !== 'BR') r2.textContent = t('r2_intl');

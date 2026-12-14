@@ -1,0 +1,66 @@
+/* Admin dos embaixadores (/embaixador/admin). Usa landing.css e embaixador.css. */
+.login-in.solo{grid-template-columns:minmax(0,1fr);max-width:480px}
+.hello h1{font-size:clamp(34px,4.6vw,54px)}
+.kpis dt{font-size:clamp(26px,3vw,40px)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:0 12px 10px 0;border-bottom:2px solid var(--line);white-space:nowrap}
+.tbl td{padding:12px 12px 12px 0;border-bottom:2px solid var(--cream);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{text-align:right;white-space:nowrap}
+.tbl td.acts{text-align:right;white-space:nowrap}
+.tbl .who b{display:block}
+.tbl .who small{color:var(--mute)}
+.tbl tr.off td{opacity:.5}
+.tbl .late{color:#B00020;font-weight:700}
+.codetag{display:inline-block;font:700 13px Lexend,sans-serif;letter-spacing:.03em;background:var(--cream);border-radius:8px;padding:4px 8px}
+.mini{min-height:36px;padding:7px 12px;font-size:13.5px;border-radius:999px}
+.btn.mini.ghost{background:var(--cream)}
+.btn.mini.danger{background:#FFE4E4;color:#8A1C1C}
+.acts .btn{margin-left:4px}
+
+.hist td{background:var(--cream);padding:12px 16px!important}
+.hist table{width:100%;border-collapse:collapse;font-size:14px}
+.hist th{text-align:left;font-weight:600;color:var(--mute);padding:4px 10px 6px 0}
+.hist td td,.hist td th{background:transparent}
+.hist tbody td{padding:6px 10px 6px 0!important;border:0!important}
+
+#unassigned{margin-top:20px}
+#unassigned h3{font-size:17px;margin-bottom:6px}
+.chips{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--sun);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+
+.recent .who{display:flex;flex-direction:column}
+.recent .who small{color:var(--mute);font-size:13px}
+
+.app{border-bottom:2px solid var(--cream);padding:10px 0}
+.app:last-child{border-bottom:0}
+.app summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.app summary::-webkit-details-marker{display:none}
+.app summary b{font-size:15px}
+.app summary small{color:var(--mute);font-size:13px;white-space:nowrap}
+.app dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 4px;font-size:14px}
+.app dt{color:var(--mute)}
+.app dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+#apps{max-height:520px;overflow:auto}
+
+.form select{font:400 16px Lexend,sans-serif}
+.form .check{flex-direction:row;align-items:center;gap:10px;font-weight:400}
+.form .check input{width:20px;height:20px;min-height:0}
+.modal.small{width:min(480px,calc(100vw - 24px))}
+.cred{background:var(--white);border:2px dashed var(--ink);border-radius:16px;padding:14px 16px;text-align:left;font:400 14.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}
+.cred-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.dash .msg.err{margin:0}
+@media (max-width:600px){.hello .btn{width:100%}}
+@media (max-width:700px){
+  #t-pay thead{display:none}
+  #t-pay tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:2px solid var(--cream)}
+  #t-pay tr:last-child{border-bottom:0}
+  #t-pay td{padding:0!important;border:0!important;text-align:left}
+  #t-pay td:nth-child(2){grid-column:1;font-size:14px;color:var(--mute)}
+  #t-pay td:nth-child(3){display:none}
+  #t-pay td:nth-child(4){grid-column:2;grid-row:1;text-align:right}
+  #t-pay td:nth-child(5){grid-column:1;font-size:14px}
+  #t-pay td.acts{grid-column:1/-1;text-align:left;margin-top:6px}
+  #t-pay td.acts .btn{margin-left:0}
+}
