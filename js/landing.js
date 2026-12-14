@@ -552,21 +552,25 @@ if (form) form.addEventListener('submit', async e => {
   }
 });
 
-// ---------- avaliações surgem uma a uma quando aparecem na tela ----------
+// ---------- avaliações surgem uma a uma sempre que aparecem na tela ----------
 const rvList = document.querySelector('.reviews');
 if (rvList && !reduce && 'IntersectionObserver' in window) {
   rvList.classList.add('js-pop-on');
   document.body.classList.add('js-pop');
   const items = $$('li', rvList);
+  // anima toda vez que o cartão volta para a tela
   const rvObs = new IntersectionObserver(es => {
     es.forEach(e => {
-      if (!e.isIntersecting) return;
-      const i = items.indexOf(e.target);
-      e.target.style.setProperty('--d', ((i % 3) * 0.12 + Math.floor(i / 3) * 0.08) + 's');
-      e.target.classList.add('pop');
-      rvObs.unobserve(e.target);
+      if (e.isIntersecting && e.intersectionRatio >= 0.2) {
+        const i = items.indexOf(e.target);
+        e.target.style.setProperty('--d', ((i % 3) * 0.12 + Math.floor(i / 3) * 0.08) + 's');
+        e.target.classList.add('pop');
+      } else if (!e.isIntersecting) {
+        // saiu totalmente da tela: prepara para animar de novo na próxima vez
+        e.target.classList.remove('pop');
+      }
     });
-  }, { threshold: 0.2 });
+  }, { threshold: [0, 0.2] });
   items.forEach(li => rvObs.observe(li));
 }
 
