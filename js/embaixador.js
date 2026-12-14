@@ -88,6 +88,22 @@ try { localStorage.removeItem(TOKEN_KEY); } catch (e) { /* versões antigas guar
 function store(v) { try { if (v) sessionStorage.setItem(TOKEN_KEY, v); else sessionStorage.removeItem(TOKEN_KEY); } catch (e) { /* sem armazenamento */ } }
 function stored() { try { return sessionStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
 let token = stored();
+// O login só vale enquanto a página fica aberta: recarregar (F5) mantém, mas fechar a aba
+// e voltar (inclusive reabrir a aba fechada ou o navegador restaurar abas) pede login de novo.
+// A sessão antiga também é encerrada no servidor.
+{
+  const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  if (token && nav.type !== 'reload') {
+    const old = token; token = null; store(null);
+    setTimeout(() => { rpc('amb_logout', { p_token: old }).catch(() => {}); }, 0);
+  }
+}
+// Voltar pelo botão "Voltar" pode reabrir a página guardada na memória do navegador: pede login de novo.
+window.addEventListener('pageshow', e => {
+  if (!e.persisted || !token) return;
+  const old = token; token = null; store(null);
+  rpc('amb_logout', { p_token: old }).catch(() => {}).finally(() => location.reload());
+});
 // Aberto pelo admin ("Ver como ele"): sessão só de leitura, válida por 30 minutos.
 const viewTok = (location.hash.match(/^#view=([a-f0-9]{64})$/) || [])[1];
 if (viewTok) { token = viewTok; store(token); history.replaceState(null, '', location.pathname + location.search); }
