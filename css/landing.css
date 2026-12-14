@@ -110,8 +110,9 @@ section{position:relative}
 .how{background:var(--white);padding:clamp(64px,8vw,120px) 0}
 .how h2{max-width:16ch}
 .how-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(28px,4vw,48px)}
-.how-phone{position:sticky;top:110px;align-self:start;display:flex;justify-content:center;padding-top:10px}
-.how-phone .phone{width:min(300px,100%)}
+/* o celular fica centralizado na parte visível da tela (abaixo do menu) e diminui se a janela for baixa */
+.how-phone{position:sticky;top:88px;height:calc(100vh - 88px);height:calc(100dvh - 88px);align-self:start;display:flex;justify-content:center;align-items:center}
+.how-phone .phone{width:min(300px,100%,calc((100vh - 150px) * .4758));width:min(300px,100%,calc((100dvh - 150px) * .4758))}
 .how-phone .phone img{opacity:0;transition:opacity .35s}
 .how-phone .phone img.on{opacity:1}
 .steps{list-style:none;margin:0;padding:0}
