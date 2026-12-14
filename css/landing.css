@@ -179,6 +179,22 @@ section{position:relative}
 @media (max-width:980px){.ft-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.ft-grid{grid-template-columns:minmax(0,1fr)}.ft-grid li{min-height:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 16px;align-items:center;padding:18px}.ft-grid img{height:104px;margin:0;grid-row:span 2}.ft-grid h3{font-size:19px;align-self:end}.ft-grid p{align-self:start;font-size:14.5px}}
 
+/* ---------- avaliações ---------- */
+.reviews-sec{padding:clamp(64px,8vw,120px) 0}
+.rv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.rv-head h2{max-width:16ch}
+.rv-head .lead{margin:16px 0 20px}
+.rv-brainy{width:clamp(140px,16vw,220px);filter:drop-shadow(0 16px 20px rgba(60,40,0,.16))}
+.reviews{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;columns:3 280px;column-gap:16px}
+.reviews li{break-inside:avoid;background:var(--white);border-radius:24px;padding:22px 22px 24px;margin:0 0 16px}
+.rv-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.rv-top .av{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.rv-top b{display:block;font-size:16px}
+.rv-stars{display:flex;gap:2px;margin-top:4px}
+.rv-stars img{width:16px;height:16px}
+.reviews p{font-size:16px;color:var(--ink2);line-height:1.55}
+@media (max-width:700px){.rv-head{grid-template-columns:minmax(0,1fr)}.rv-brainy{grid-row:1;width:150px}}
+
 /* ---------- embaixadores ---------- */
 .amb{background:var(--blue);color:var(--white);padding:clamp(64px,8vw,120px) 0}
 .amb-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
