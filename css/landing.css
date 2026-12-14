@@ -198,6 +198,11 @@ section{position:relative}
 .pop-list li{opacity:0;transform:translateY(28px) scale(.92)}
 .pop-list li.pop{animation:rvpop .55s cubic-bezier(.34,1.56,.64,1) var(--d,0s) both}
 .nums dt{font-variant-numeric:tabular-nums}
+/* patentes: sem crescer além do tamanho (o "pulo" fazia a faixa rolável mostrar a barra por um instante) */
+.rk-row{overflow-y:hidden}
+.rk-row.pop-list li{transform:translateY(14px)}
+.rk-row.pop-list li.pop{animation:rkpop .45s cubic-bezier(.22,1,.36,1) var(--d,0s) both}
+@keyframes rkpop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes rvpop{from{opacity:0;transform:translateY(28px) scale(.92)}to{opacity:1;transform:none}}
 .reviews li.you{background:transparent;border:2px dashed var(--ink)}
 .av-you{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--cream2)}
