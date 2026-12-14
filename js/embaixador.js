@@ -16,8 +16,10 @@ const ymLabel = (ym, long) => { const [y, m] = ym.split('-').map(Number); return
 const dmy = iso => { if (!iso) return ''; const [y, m, d] = String(iso).slice(0, 10).split('-'); return `${d}/${m}/${y}`; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function store(v) { try { if (v) localStorage.setItem(TOKEN_KEY, v); else localStorage.removeItem(TOKEN_KEY); } catch (e) { /* sem armazenamento */ } }
-function stored() { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
+// A sessão fica só nesta aba (sessionStorage): fechou a aba ou abriu outra, pede login de novo.
+try { localStorage.removeItem(TOKEN_KEY); } catch (e) { /* versões antigas guardavam aqui */ }
+function store(v) { try { if (v) sessionStorage.setItem(TOKEN_KEY, v); else sessionStorage.removeItem(TOKEN_KEY); } catch (e) { /* sem armazenamento */ } }
+function stored() { try { return sessionStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
 let token = stored();
 
 async function rpc(fn, args) {
