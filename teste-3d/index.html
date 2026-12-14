@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Anatomify 3D – teste de desempenho</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;overflow:hidden;background:#FDF8E1;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;color:#111;-webkit-tap-highlight-color:transparent}
+  #c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+  .top{position:fixed;left:0;right:0;top:0;padding:10px 10px 0;pointer-events:none}
+  .top>*{pointer-events:auto}
+  #fps{font:600 12px ui-monospace,Menlo,monospace;background:#000;color:#fff;border-radius:10px;padding:6px 9px;display:inline-block}
+  #status{font-size:12px;color:#555;margin:6px 2px}
+  .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  button{font:600 13px system-ui,sans-serif;border:0;border-radius:999px;padding:8px 12px;background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  button.dark{background:#000;color:#fff}
+  #chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}
+  .chip{white-space:nowrap;font-weight:500;padding:6px 10px}
+  .chip.on{background:#FFD84D}
+  .bottom{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:center}
+  #nameBox{background:#fff;border-radius:18px;padding:12px 16px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.12);max-width:100%}
+  #name{font-weight:700;font-size:18px}
+  #sub{font-size:12px;color:#777;margin-top:2px}
+  body[data-mode="explore"] .pr{display:none}
+  body[data-mode="practice"] .ex{display:none}
+</style>
+</head>
+<body data-mode="explore">
+<canvas id="c"></canvas>
+<div class="top">
+  <div id="fps">medindo…</div>
+  <div id="status">Carregando…</div>
+  <div class="row">
+    <button class="dark" id="p1">1 sistema</button>
+    <button class="dark" id="p3">Esquel. + Musc. + Cardio</button>
+    <button id="pAll">Todos (sem pele)</button>
+  </div>
+  <div id="chips"></div>
+  <div class="row">
+    <button id="mExplore">Explore</button>
+    <button id="mPractice">Pratique (teste)</button>
+  </div>
+</div>
+<div class="bottom">
+  <div id="nameBox" hidden><div id="name"></div><div id="sub"></div></div>
+  <div class="row ex"><button id="iso">Isolar / voltar</button><button id="clear">Limpar seleção</button></div>
+  <div class="row pr"><button class="dark" id="next">Próxima estrutura →</button></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
