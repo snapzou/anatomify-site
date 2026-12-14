@@ -42,6 +42,8 @@ section{position:relative}
 .nav-in{max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;gap:20px;background:var(--white);border:2px solid var(--line);border-radius:999px;padding:8px 8px 8px 12px;box-shadow:0 10px 30px rgba(70,60,0,.08)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.02em}
 .logo img{width:36px;height:36px;border-radius:10px}
+.logo img.brain{width:40px;height:auto;border-radius:0;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(200,60,90,.18))}
+@keyframes float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
 .nav-links{display:flex;gap:4px;margin-left:auto}
 .nav-links a{padding:10px 12px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none;color:var(--ink2)}
 .nav-links a:hover{background:var(--cream)}
