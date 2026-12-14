@@ -554,7 +554,7 @@ if (form) form.addEventListener('submit', async e => {
 });
 
 // ---------- cartões que surgem um a um sempre que aparecem na tela (avaliações e sistemas) ----------
-function popIn(list, cols) {
+function popIn(list, cols, step = 0.1) {
   if (!list || reduce || !('IntersectionObserver' in window)) return;
   list.classList.add('pop-list');
   const items = $$('li', list);
@@ -562,7 +562,7 @@ function popIn(list, cols) {
     es.forEach(e => {
       if (e.isIntersecting && e.intersectionRatio >= 0.2) {
         const i = items.indexOf(e.target);
-        e.target.style.setProperty('--d', ((i % cols) * 0.1 + Math.floor(i / cols) * 0.08) + 's');
+        e.target.style.setProperty('--d', ((i % cols) * step + Math.floor(i / cols) * 0.08) + 's');
         e.target.classList.add('pop');
       } else if (!e.isIntersecting) {
         e.target.classList.remove('pop'); // saiu da tela: anima de novo na próxima vez
@@ -573,6 +573,8 @@ function popIn(list, cols) {
 }
 popIn(document.querySelector('.reviews'), 3);
 popIn(document.querySelector('.sys-grid'), 4);
+// patentes: uma depois da outra, da esquerda para a direita, como uma subida de nível
+popIn(document.querySelector('.rk-row'), 10, 0.07);
 
 // ---------- números subindo (igual ao contador de XP do app: 1,8 s) ----------
 const counters = $$('[data-count]');
