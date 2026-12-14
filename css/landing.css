@@ -185,14 +185,21 @@ section{position:relative}
 .rv-head h2{max-width:16ch}
 .rv-head .lead{margin:16px 0 20px}
 .rv-brainy{width:clamp(140px,16vw,220px);filter:drop-shadow(0 16px 20px rgba(60,40,0,.16))}
-.reviews{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;columns:3 280px;column-gap:16px}
-.reviews li{break-inside:avoid;background:var(--white);border-radius:24px;padding:22px 22px 24px;margin:0 0 16px}
+.reviews{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.reviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.reviews{grid-template-columns:minmax(0,1fr)}}
+.reviews li{background:var(--white);border-radius:24px;padding:22px 22px 24px}
 .rv-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .rv-top .av{width:52px;height:52px;border-radius:50%;object-fit:cover}
 .rv-top b{display:block;font-size:16px}
 .rv-stars{display:flex;gap:2px;margin-top:4px}
 .rv-stars img{width:16px;height:16px}
 .reviews p{font-size:16px;color:var(--ink2);line-height:1.55}
+.reviews li.you{background:transparent;border:2px dashed var(--ink)}
+.av-you{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--cream2)}
+.av-you svg{width:30px;height:30px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round}
+.reviews li.you p{font-weight:600;color:var(--ink)}
+.rv-cta{display:inline-block;margin-top:14px;font-weight:700;font-size:15px;color:var(--ink)}
 @media (max-width:700px){.rv-head{grid-template-columns:minmax(0,1fr)}.rv-brainy{grid-row:1;width:150px}}
 
 /* ---------- embaixadores ---------- */

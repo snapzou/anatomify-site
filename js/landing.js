@@ -30,6 +30,7 @@ const T = {
   en: {
     title: 'Anatomify — learn anatomy like a game',
     desc: 'Human anatomy flashcards with XP, streaks and ranks. More than 2,500 structures across 8 body systems. Free to start on iPhone.',
+    rv_you_name: "You, after trying the app", rv_you: "“Anatomify is the best anatomy app out there.”", rv_you_cta: "Try it free",
     rv_h: "Students love studying with Brainy", rv_sub: "What medical and health students say after swapping the textbook for Anatomify.",
     rv_augusto: "“The app makes anatomy way easier to understand and memorize, without that feeling of being lost in a mountain of content.”",
     rv_julia: "“The best way to study anatomy without depending only on textbooks and summaries, super efficient.”",
@@ -87,6 +88,7 @@ const T = {
   es: {
     title: 'Anatomify — aprende anatomía jugando',
     desc: 'Flashcards de anatomía humana con XP, rachas y rangos. Más de 2.500 estructuras en 8 sistemas del cuerpo. Gratis para empezar en iPhone.',
+    rv_you_name: "Tú, después de probar la app", rv_you: "“Anatomify es la mejor app de anatomía que existe.”", rv_you_cta: "Pruébala gratis",
     rv_h: "A quien estudia con Brainy le encanta", rv_sub: "Lo que dicen estudiantes de medicina y de la salud después de cambiar el libro por Anatomify.",
     rv_augusto: "“La app hace que la anatomía sea mucho más fácil de entender y memorizar, sin esa sensación de estar perdido en un montón de contenido.”",
     rv_julia: "“La mejor forma de estudiar anatomía sin depender solo de libros y resúmenes, muy eficiente.”",
@@ -144,6 +146,7 @@ const T = {
   fr: {
     title: 'Anatomify — apprends l’anatomie en jouant',
     desc: 'Flashcards d’anatomie humaine avec XP, séries et grades. Plus de 2 500 structures dans 8 systèmes du corps. Gratuit pour commencer sur iPhone.',
+    rv_you_name: "Toi, après avoir testé l’app", rv_you: "“Anatomify est la meilleure app d’anatomie qui existe.”", rv_you_cta: "Essayer gratuitement",
     rv_h: "Ceux qui révisent avec Brainy adorent", rv_sub: "Ce que disent des étudiants en médecine et en santé après avoir troqué le manuel contre Anatomify.",
     rv_augusto: "“L'app rend l'anatomie beaucoup plus facile à comprendre et mémoriser, sans cette sensation d'être perdu dans une montagne de contenu.”",
     rv_julia: "“La meilleure façon d'étudier l'anatomie sans dépendre uniquement des livres et résumés, très efficace.”",
@@ -201,6 +204,7 @@ const T = {
   it: {
     title: 'Anatomify — impara l’anatomia giocando',
     desc: 'Flashcard di anatomia umana con XP, serie e gradi. Oltre 2.500 strutture in 8 sistemi del corpo. Gratis per iniziare su iPhone.',
+    rv_you_name: "Tu, dopo aver provato l’app", rv_you: "“Anatomify è la migliore app di anatomia che esista.”", rv_you_cta: "Provala gratis",
     rv_h: "Chi studia con Brainy lo adora", rv_sub: "Cosa dicono studenti di medicina e dell’area sanitaria dopo aver cambiato il libro con Anatomify.",
     rv_augusto: "“L'app rende l'anatomia molto più facile da capire e memorizzare, senza quella sensazione di essere perso in una montagna di contenuti.”",
     rv_julia: "“Il modo migliore per studiare anatomia senza dipendere solo da libri e riassunti, molto efficiente.”",
@@ -258,6 +262,7 @@ const T = {
   de: {
     title: 'Anatomify — Anatomie spielerisch lernen',
     desc: 'Anatomie-Karteikarten mit XP, Serien und Rängen. Über 2.500 Strukturen in 8 Körpersystemen. Kostenlos starten auf dem iPhone.',
+    rv_you_name: "Du, nachdem du die App getestet hast", rv_you: "“Anatomify ist die beste Anatomie-App, die es gibt.”", rv_you_cta: "Kostenlos testen",
     rv_h: "Wer mit Brainy lernt, ist begeistert", rv_sub: "Was Medizin- und Gesundheitsstudierende sagen, seit sie das Lehrbuch gegen Anatomify getauscht haben.",
     rv_augusto: "“Die App macht Anatomie viel einfacher zu verstehen und zu merken, ohne dieses Gefühl, in einem Berg von Inhalten verloren zu sein.”",
     rv_julia: "“Der beste Weg, Anatomie zu lernen ohne nur auf Bücher und Zusammenfassungen angewiesen zu sein, sehr effizient.”",
