@@ -51,7 +51,7 @@ const T = {
     s5_t: 'Go back to your mistakes', s5_d: 'The app saves every structure you got wrong. Review just those until the list is empty, and hit goals for extra XP.',
     sys_h: '8 body systems, one atlas',
     sys_sub: 'Start for free with general anatomy, the skull, the facial muscles and the nervous system. Anatomify+ unlocks everything else.',
-    num1_v: '2,500+', num1_l: 'structures to identify', num2_l: 'anatomy plates', num3_l: 'flashcard modes', num4_l: 'languages',
+    num1_l: 'structures to identify', num2_l: 'anatomy plates', num3_l: 'flashcard modes', num4_l: 'languages',
     tag_free: 'Free', tag_part: 'Skull free', tag_face: 'Face free', tag_ner: 'Overview free',
     sys_geral: 'General Anatomy', sys_geral_d: 'Anatomical foundations, terms, regions, and movements',
     sys_esq: 'Skeletal System', sys_esq_d: 'Bones and skeletal structures',
@@ -109,7 +109,7 @@ const T = {
     s5_t: 'Vuelve a tus errores', s5_d: 'La app guarda cada estructura que fallaste. Repasa solo esas hasta vaciar la lista y cumple metas para ganar XP extra.',
     sys_h: '8 sistemas del cuerpo en un solo atlas',
     sys_sub: 'Empieza gratis con la anatomía general, el cráneo, los músculos de la cara y el sistema nervioso. Anatomify+ desbloquea todo lo demás.',
-    num1_v: '2.500+', num1_l: 'estructuras para identificar', num2_l: 'láminas anatómicas', num3_l: 'modos de flashcard', num4_l: 'idiomas',
+    num1_l: 'estructuras para identificar', num2_l: 'láminas anatómicas', num3_l: 'modos de flashcard', num4_l: 'idiomas',
     tag_free: 'Gratis', tag_part: 'Cráneo gratis', tag_face: 'Cara gratis', tag_ner: 'General gratis',
     sys_geral: 'Anatomía general', sys_geral_d: 'Fundamentos, términos, regiones y movimientos anatómicos',
     sys_esq: 'Sistema Esquelético', sys_esq_d: 'Huesos y estructuras del esqueleto',
@@ -167,7 +167,7 @@ const T = {
     s5_t: 'Reviens sur tes erreurs', s5_d: 'L’app garde chaque structure ratée. Révise seulement celles-là jusqu’à vider la liste, et atteins des objectifs pour gagner de l’XP en plus.',
     sys_h: '8 systèmes du corps, un seul atlas',
     sys_sub: 'Commence gratuitement avec l’anatomie générale, le crâne, les muscles du visage et le système nerveux. Anatomify+ débloque tout le reste.',
-    num1_v: '2 500+', num1_l: 'structures à identifier', num2_l: 'planches anatomiques', num3_l: 'modes de flashcards', num4_l: 'langues',
+    num1_l: 'structures à identifier', num2_l: 'planches anatomiques', num3_l: 'modes de flashcards', num4_l: 'langues',
     tag_free: 'Gratuit', tag_part: 'Crâne gratuit', tag_face: 'Visage gratuit', tag_ner: 'Général gratuit',
     sys_geral: 'Anatomie générale', sys_geral_d: 'Fondements, termes, régions et mouvements anatomiques',
     sys_esq: 'Système Squelettique', sys_esq_d: 'Os et structures du squelette',
@@ -225,7 +225,7 @@ const T = {
     s5_t: 'Torna sui tuoi errori', s5_d: 'L’app salva ogni struttura sbagliata. Ripassa solo quelle fino a svuotare la lista e raggiungi obiettivi per XP extra.',
     sys_h: '8 sistemi del corpo, un solo atlante',
     sys_sub: 'Inizia gratis con l’anatomia generale, il cranio, i muscoli del viso e il sistema nervoso. Anatomify+ sblocca tutto il resto.',
-    num1_v: '2.500+', num1_l: 'strutture da riconoscere', num2_l: 'tavole anatomiche', num3_l: 'modalità di flashcard', num4_l: 'lingue',
+    num1_l: 'strutture da riconoscere', num2_l: 'tavole anatomiche', num3_l: 'modalità di flashcard', num4_l: 'lingue',
     tag_free: 'Gratis', tag_part: 'Cranio gratis', tag_face: 'Viso gratis', tag_ner: 'Generale gratis',
     sys_geral: 'Anatomia generale', sys_geral_d: 'Fondamenti, termini, regioni e movimenti anatomici',
     sys_esq: 'Sistema Scheletrico', sys_esq_d: 'Ossa e strutture dello scheletro',
@@ -283,7 +283,7 @@ const T = {
     s5_t: 'Wiederhole deine Fehler', s5_d: 'Die App merkt sich jede Struktur, die du falsch hattest. Wiederhole nur diese, bis die Liste leer ist, und erreiche Ziele für Extra-XP.',
     sys_h: '8 Körpersysteme in einem Atlas',
     sys_sub: 'Starte kostenlos mit allgemeiner Anatomie, dem Schädel, der Gesichtsmuskulatur und dem Nervensystem. Anatomify+ schaltet alles andere frei.',
-    num1_v: '2.500+', num1_l: 'Strukturen zum Erkennen', num2_l: 'Anatomietafeln', num3_l: 'Karteikarten-Modi', num4_l: 'Sprachen',
+    num1_l: 'Strukturen zum Erkennen', num2_l: 'Anatomietafeln', num3_l: 'Karteikarten-Modi', num4_l: 'Sprachen',
     tag_free: 'Kostenlos', tag_part: 'Schädel gratis', tag_face: 'Gesicht gratis', tag_ner: 'Übersicht gratis',
     sys_geral: 'Allgemeine Anatomie', sys_geral_d: 'Anatomische Grundlagen, Begriffe, Regionen und Bewegungen',
     sys_esq: 'Skelettsystem', sys_esq_d: 'Knochen und Skelettstrukturen',
@@ -410,6 +410,7 @@ function apply(lang) {
   const md = document.querySelector('meta[name="description"]');
   if (md) md.content = get('desc');
   renderStores(lang);
+  $$('[data-count]').forEach(el => { if (!el._raf) fmtCount(el, +el.dataset.count); });
   const sel = document.getElementById('lang');
   if (sel) sel.value = lang;
   splitManifesto();
@@ -552,26 +553,51 @@ if (form) form.addEventListener('submit', async e => {
   }
 });
 
-// ---------- avaliações surgem uma a uma sempre que aparecem na tela ----------
-const rvList = document.querySelector('.reviews');
-if (rvList && !reduce && 'IntersectionObserver' in window) {
-  rvList.classList.add('js-pop-on');
-  document.body.classList.add('js-pop');
-  const items = $$('li', rvList);
-  // anima toda vez que o cartão volta para a tela
-  const rvObs = new IntersectionObserver(es => {
+// ---------- cartões que surgem um a um sempre que aparecem na tela (avaliações e sistemas) ----------
+function popIn(list, cols) {
+  if (!list || reduce || !('IntersectionObserver' in window)) return;
+  list.classList.add('pop-list');
+  const items = $$('li', list);
+  const obs = new IntersectionObserver(es => {
     es.forEach(e => {
       if (e.isIntersecting && e.intersectionRatio >= 0.2) {
         const i = items.indexOf(e.target);
-        e.target.style.setProperty('--d', ((i % 3) * 0.12 + Math.floor(i / 3) * 0.08) + 's');
+        e.target.style.setProperty('--d', ((i % cols) * 0.1 + Math.floor(i / cols) * 0.08) + 's');
         e.target.classList.add('pop');
       } else if (!e.isIntersecting) {
-        // saiu totalmente da tela: prepara para animar de novo na próxima vez
-        e.target.classList.remove('pop');
+        e.target.classList.remove('pop'); // saiu da tela: anima de novo na próxima vez
       }
     });
   }, { threshold: [0, 0.2] });
-  items.forEach(li => rvObs.observe(li));
+  items.forEach(li => obs.observe(li));
+}
+popIn(document.querySelector('.reviews'), 3);
+popIn(document.querySelector('.sys-grid'), 4);
+
+// ---------- números subindo (igual ao contador de XP do app: 1,8 s) ----------
+const counters = $$('[data-count]');
+function fmtCount(el, v) {
+  el.textContent = new Intl.NumberFormat(NUM[lang] || 'pt-BR').format(v) + (el.dataset.suffix || '');
+}
+function runCount(el) {
+  cancelAnimationFrame(el._raf);
+  const target = +el.dataset.count, t0 = performance.now(), dur = 1800;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    fmtCount(el, Math.round(target * eased));
+    el._raf = p < 1 ? requestAnimationFrame(step) : 0;
+  };
+  el._raf = requestAnimationFrame(step);
+}
+if (counters.length && !reduce && 'IntersectionObserver' in window) {
+  const cObs = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) runCount(e.target);
+      else { cancelAnimationFrame(e.target._raf); fmtCount(e.target, 0); }
+    });
+  }, { threshold: 0.6 });
+  counters.forEach(el => cObs.observe(el));
 }
 
 // ---------- seletor de idioma ----------
