@@ -34,7 +34,7 @@ section{position:relative}
 .store span{display:flex;flex-direction:column;line-height:1.1}
 .store small{font-size:11.5px;font-weight:400;opacity:.85}
 .store b{font-size:19px;font-weight:600;letter-spacing:-.01em}
-.store.soon{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);cursor:default}
+.store.soon{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);cursor:default}
 .store.soon:hover{transform:none}
 
 /* ---------- navegação ---------- */

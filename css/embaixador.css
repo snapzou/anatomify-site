@@ -10,8 +10,8 @@
 .small a{color:var(--ink);font-weight:600}
 .msg{font-size:14.5px;border-radius:14px;padding:12px 14px;background:#E7F8EC;color:#11622F}
 .msg.err{background:#FFE4E4;color:#8A1C1C}
-label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
-label small{font-weight:400;color:var(--mute)}
+main label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+main label small{font-weight:400;color:var(--mute)}
 input{font:400 16px Lexend,sans-serif;color:var(--ink);background:var(--white);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
 input:focus{outline:none;border-color:var(--ink)}
 
@@ -104,3 +104,5 @@ input:focus{outline:none;border-color:var(--ink)}
   .months td:nth-child(4){grid-column:2;grid-row:2;text-align:right!important}
   .months .m{display:inline}
 }
+@media (max-width:600px){.nav-in .btn{white-space:nowrap;padding:10px 14px;font-size:14px}.nav .lang select{padding-right:26px}}
+@media (max-width:460px){.nav .logo span{display:none}}

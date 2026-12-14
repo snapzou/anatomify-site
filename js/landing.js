@@ -319,6 +319,134 @@ const T = {
   },
 };
 
+// Seção de embaixadores e formulário de inscrição (o português está no HTML).
+const AMB = {
+  en: {
+    foot_amb: 'Ambassador area', amb_h: 'Make health content? Become an Anatomify ambassador.',
+    amb_sub: 'For health students and creators who want to recommend the app to their audience.',
+    amb_p1: 'Anatomify+ free during the program', amb_p2: 'A code of your own, with 10% off the annual plan for your audience',
+    amb_p3: 'A payment for every annual subscription activated with your code', amb_p4: 'No minimum posts and no exclusivity',
+    amb_p5: 'A dashboard to follow your referrals month by month', amb_cta: 'Become an ambassador', amb_login: "I'm already an ambassador",
+    amb_note: 'Questions? Send us a message on Instagram', close: 'Close',
+    f_lead: "Tell us a bit about yourself. We read every application and reply by the email or Instagram you leave here.",
+    f_name: 'Full name', f_email: 'Email', f_course: 'Course', f_uni: 'University <small>(optional)</small>',
+    f_sem: 'Semester <small>(optional)</small>', f_fol: 'Instagram followers <small>(optional)</small>',
+    f_phone: 'Phone number <small>(optional)</small>', f_tt: 'TikTok <small>(optional)</small>',
+    f_msg: 'Why do you want to be an ambassador? <small>(optional)</small>',
+    f_priv: 'We only use this data to review your application and contact you. See our', f_priv_link: 'Privacy Policy',
+    f_send: 'Send application', f_done_h: 'Application sent!',
+    f_done: "Thank you! We'll read it carefully and reply by the email or Instagram you gave us.",
+    f_pick: 'Select', f_grad: 'Already graduated', fo1: 'Up to 1k', fo2: '1k to 5k', fo3: '5k to 10k', fo4: '10k to 50k', fo5: '50k to 100k', fo6: 'More than 100k',
+    f_ig_ph: 'yourprofile', f_course_ph: 'Medicine', f_uni_ph: 'Your university', f_phone_ph: '+1 555 123 4567',
+    courses: ['Medicine', 'Nursing', 'Physiotherapy', 'Dentistry', 'Biomedicine', 'Physical Education', 'Nutrition', 'Pharmacy'],
+    e_fill: 'Please fill in: ', e_name: 'name', e_email: 'a valid email', e_course: 'course', sending: 'Sending…',
+    e_rate: 'We received several applications from here in a short time. Try again in a moment or <a href="%M">send it by email</a>.',
+    e_fail: 'We couldn’t send it right now. Try again or <a href="%M">send it by email</a> to hello@anatomify.app.',
+    e_net: 'No connection to the server. Try again or <a href="%M">send it by email</a> to hello@anatomify.app.',
+  },
+  es: {
+    foot_amb: 'Área de embajadores', amb_h: '¿Creas contenido de salud? Sé embajador de Anatomify.',
+    amb_sub: 'Para estudiantes y creadores del área de la salud que quieren recomendar la app a quienes los siguen.',
+    amb_p1: 'Anatomify+ gratis durante el programa', amb_p2: 'Un código solo tuyo, con 10% de descuento en el plan anual para tu público',
+    amb_p3: 'Un pago por cada suscripción anual activada con tu código', amb_p4: 'Sin mínimo de publicaciones y sin exclusividad',
+    amb_p5: 'Un panel para seguir tus recomendaciones mes a mes', amb_cta: 'Quiero ser embajador', amb_login: 'Ya soy embajador',
+    amb_note: '¿Dudas? Escríbenos por Instagram', close: 'Cerrar',
+    f_lead: 'Cuéntanos un poco sobre ti. Leemos cada solicitud y respondemos por el correo o Instagram que dejes aquí.',
+    f_name: 'Nombre completo', f_email: 'Correo electrónico', f_course: 'Carrera', f_uni: 'Universidad <small>(opcional)</small>',
+    f_sem: 'Semestre <small>(opcional)</small>', f_fol: 'Seguidores en Instagram <small>(opcional)</small>',
+    f_phone: 'Número de teléfono <small>(opcional)</small>', f_tt: 'TikTok <small>(opcional)</small>',
+    f_msg: '¿Por qué quieres ser embajador? <small>(opcional)</small>',
+    f_priv: 'Usamos estos datos solo para evaluar tu solicitud y contactarte. Consulta la', f_priv_link: 'Política de Privacidad',
+    f_send: 'Enviar solicitud', f_done_h: '¡Solicitud enviada!',
+    f_done: '¡Gracias! La leeremos con atención y te responderemos por el correo o Instagram que indicaste.',
+    f_pick: 'Selecciona', f_grad: 'Ya me gradué', fo1: 'Hasta 1 mil', fo2: '1 a 5 mil', fo3: '5 a 10 mil', fo4: '10 a 50 mil', fo5: '50 a 100 mil', fo6: 'Más de 100 mil',
+    f_ig_ph: 'tuperfil', f_course_ph: 'Medicina', f_uni_ph: 'Tu universidad', f_phone_ph: '+34 600 000 000',
+    courses: ['Medicina', 'Enfermería', 'Fisioterapia', 'Odontología', 'Biomedicina', 'Educación Física', 'Nutrición', 'Farmacia'],
+    e_fill: 'Completa: ', e_name: 'nombre', e_email: 'un correo válido', e_course: 'carrera', sending: 'Enviando…',
+    e_rate: 'Recibimos varias solicitudes desde aquí en poco tiempo. Inténtalo de nuevo en un momento o <a href="%M">envíala por correo</a>.',
+    e_fail: 'No pudimos enviarla ahora. Inténtalo de nuevo o <a href="%M">envíala por correo</a> a hello@anatomify.app.',
+    e_net: 'Sin conexión con el servidor. Inténtalo de nuevo o <a href="%M">envíala por correo</a> a hello@anatomify.app.',
+  },
+  fr: {
+    foot_amb: 'Espace ambassadeur', amb_h: 'Vous créez du contenu santé ? Devenez ambassadeur Anatomify.',
+    amb_sub: 'Pour les étudiants et créateurs du domaine de la santé qui veulent recommander l’app à leur communauté.',
+    amb_p1: 'Anatomify+ gratuit pendant le programme', amb_p2: 'Un code rien qu’à vous, avec 10 % de réduction sur l’abonnement annuel pour votre public',
+    amb_p3: 'Un paiement pour chaque abonnement annuel activé avec votre code', amb_p4: 'Pas de minimum de publications ni d’exclusivité',
+    amb_p5: 'Un tableau de bord pour suivre vos parrainages mois par mois', amb_cta: 'Devenir ambassadeur', amb_login: 'Je suis déjà ambassadeur',
+    amb_note: 'Des questions ? Écrivez-nous sur Instagram', close: 'Fermer',
+    f_lead: 'Parlez-nous un peu de vous. Nous lisons chaque candidature et répondons par l’e-mail ou l’Instagram indiqué ici.',
+    f_name: 'Nom complet', f_email: 'E-mail', f_course: 'Filière', f_uni: 'Université <small>(facultatif)</small>',
+    f_sem: 'Année d’études <small>(facultatif)</small>', f_fol: 'Abonnés Instagram <small>(facultatif)</small>',
+    f_phone: 'Numéro de téléphone <small>(facultatif)</small>', f_tt: 'TikTok <small>(facultatif)</small>',
+    f_msg: 'Pourquoi voulez-vous devenir ambassadeur ? <small>(facultatif)</small>',
+    f_priv: 'Nous utilisons ces données uniquement pour étudier votre candidature et vous contacter. Voir la', f_priv_link: 'Politique de confidentialité',
+    f_send: 'Envoyer ma candidature', f_done_h: 'Candidature envoyée !',
+    f_done: 'Merci ! Nous la lirons avec attention et vous répondrons par l’e-mail ou l’Instagram indiqué.',
+    f_pick: 'Choisir', f_grad: 'Déjà diplômé', fo1: 'Jusqu’à 1 k', fo2: '1 k à 5 k', fo3: '5 k à 10 k', fo4: '10 k à 50 k', fo5: '50 k à 100 k', fo6: 'Plus de 100 k',
+    f_ig_ph: 'votreprofil', f_course_ph: 'Médecine', f_uni_ph: 'Votre université', f_phone_ph: '+33 6 00 00 00 00',
+    courses: ['Médecine', 'Soins infirmiers', 'Kinésithérapie', 'Odontologie', 'Biologie médicale', 'STAPS', 'Nutrition', 'Pharmacie'],
+    e_fill: 'Veuillez remplir : ', e_name: 'nom', e_email: 'un e-mail valide', e_course: 'filière', sending: 'Envoi…',
+    e_rate: 'Nous avons reçu plusieurs candidatures d’ici en peu de temps. Réessayez dans un instant ou <a href="%M">envoyez-la par e-mail</a>.',
+    e_fail: 'Impossible d’envoyer pour le moment. Réessayez ou <a href="%M">envoyez-la par e-mail</a> à hello@anatomify.app.',
+    e_net: 'Pas de connexion au serveur. Réessayez ou <a href="%M">envoyez-la par e-mail</a> à hello@anatomify.app.',
+  },
+  it: {
+    foot_amb: 'Area ambasciatori', amb_h: 'Crei contenuti sulla salute? Diventa ambasciatore di Anatomify.',
+    amb_sub: 'Per studenti e creator dell’area sanitaria che vogliono consigliare l’app a chi li segue.',
+    amb_p1: 'Anatomify+ gratis durante il programma', amb_p2: 'Un codice tutto tuo, con il 10% di sconto sul piano annuale per il tuo pubblico',
+    amb_p3: 'Un pagamento per ogni abbonamento annuale attivato con il tuo codice', amb_p4: 'Nessun minimo di post e nessuna esclusiva',
+    amb_p5: 'Una dashboard per seguire le tue segnalazioni mese per mese', amb_cta: 'Voglio diventare ambasciatore', amb_login: 'Sono già ambasciatore',
+    amb_note: 'Domande? Scrivici su Instagram', close: 'Chiudi',
+    f_lead: 'Raccontaci qualcosa di te. Leggiamo ogni candidatura e rispondiamo all’e-mail o all’Instagram che lasci qui.',
+    f_name: 'Nome e cognome', f_email: 'E-mail', f_course: 'Corso di laurea', f_uni: 'Università <small>(facoltativo)</small>',
+    f_sem: 'Anno di corso <small>(facoltativo)</small>', f_fol: 'Follower su Instagram <small>(facoltativo)</small>',
+    f_phone: 'Numero di telefono <small>(facoltativo)</small>', f_tt: 'TikTok <small>(facoltativo)</small>',
+    f_msg: 'Perché vuoi diventare ambasciatore? <small>(facoltativo)</small>',
+    f_priv: 'Usiamo questi dati solo per valutare la tua candidatura e contattarti. Leggi l’', f_priv_link: 'Informativa sulla privacy',
+    f_send: 'Invia candidatura', f_done_h: 'Candidatura inviata!',
+    f_done: 'Grazie! La leggeremo con attenzione e ti risponderemo all’e-mail o all’Instagram che hai indicato.',
+    f_pick: 'Seleziona', f_grad: 'Già laureato', fo1: 'Fino a 1.000', fo2: 'Da 1.000 a 5.000', fo3: 'Da 5.000 a 10.000', fo4: 'Da 10.000 a 50.000', fo5: 'Da 50.000 a 100.000', fo6: 'Oltre 100.000',
+    f_ig_ph: 'tuoprofilo', f_course_ph: 'Medicina', f_uni_ph: 'La tua università', f_phone_ph: '+39 300 000 0000',
+    courses: ['Medicina', 'Infermieristica', 'Fisioterapia', 'Odontoiatria', 'Biotecnologie mediche', 'Scienze motorie', 'Dietistica', 'Farmacia'],
+    e_fill: 'Compila: ', e_name: 'nome', e_email: 'un’e-mail valida', e_course: 'corso', sending: 'Invio…',
+    e_rate: 'Abbiamo ricevuto diverse candidature da qui in poco tempo. Riprova tra poco o <a href="%M">inviala per e-mail</a>.',
+    e_fail: 'Non siamo riusciti a inviarla ora. Riprova o <a href="%M">inviala per e-mail</a> a hello@anatomify.app.',
+    e_net: 'Nessuna connessione al server. Riprova o <a href="%M">inviala per e-mail</a> a hello@anatomify.app.',
+  },
+  de: {
+    foot_amb: 'Botschafterbereich', amb_h: 'Du machst Gesundheits-Content? Werde Anatomify-Botschafter.',
+    amb_sub: 'Für Studierende und Creator aus dem Gesundheitsbereich, die die App ihrer Community empfehlen möchten.',
+    amb_p1: 'Anatomify+ kostenlos während des Programms', amb_p2: 'Ein eigener Code mit 10 % Rabatt auf das Jahresabo für deine Community',
+    amb_p3: 'Eine Zahlung für jedes Jahresabo, das mit deinem Code abgeschlossen wird', amb_p4: 'Keine Mindestanzahl an Posts, keine Exklusivität',
+    amb_p5: 'Ein Dashboard, um deine Empfehlungen Monat für Monat zu verfolgen', amb_cta: 'Botschafter werden', amb_login: 'Ich bin schon Botschafter',
+    amb_note: 'Fragen? Schreib uns auf Instagram', close: 'Schließen',
+    f_lead: 'Erzähl uns ein bisschen von dir. Wir lesen jede Bewerbung und antworten per E-Mail oder Instagram.',
+    f_name: 'Vollständiger Name', f_email: 'E-Mail', f_course: 'Studiengang', f_uni: 'Hochschule <small>(optional)</small>',
+    f_sem: 'Semester <small>(optional)</small>', f_fol: 'Instagram-Follower <small>(optional)</small>',
+    f_phone: 'Telefonnummer <small>(optional)</small>', f_tt: 'TikTok <small>(optional)</small>',
+    f_msg: 'Warum möchtest du Botschafter werden? <small>(optional)</small>',
+    f_priv: 'Wir nutzen diese Daten nur, um deine Bewerbung zu prüfen und dich zu kontaktieren. Siehe', f_priv_link: 'Datenschutzerklärung',
+    f_send: 'Bewerbung senden', f_done_h: 'Bewerbung gesendet!',
+    f_done: 'Danke! Wir lesen sie aufmerksam und antworten dir per E-Mail oder Instagram.',
+    f_pick: 'Auswählen', f_grad: 'Schon abgeschlossen', fo1: 'Bis 1.000', fo2: '1.000 bis 5.000', fo3: '5.000 bis 10.000', fo4: '10.000 bis 50.000', fo5: '50.000 bis 100.000', fo6: 'Über 100.000',
+    f_ig_ph: 'deinprofil', f_course_ph: 'Medizin', f_uni_ph: 'Deine Hochschule', f_phone_ph: '+49 151 00000000',
+    courses: ['Medizin', 'Pflege', 'Physiotherapie', 'Zahnmedizin', 'Biomedizin', 'Sportwissenschaft', 'Ernährungswissenschaft', 'Pharmazie'],
+    e_fill: 'Bitte ausfüllen: ', e_name: 'Name', e_email: 'gültige E-Mail', e_course: 'Studiengang', sending: 'Wird gesendet…',
+    e_rate: 'Wir haben in kurzer Zeit mehrere Bewerbungen von hier erhalten. Versuch es gleich noch einmal oder <a href="%M">sende sie per E-Mail</a>.',
+    e_fail: 'Senden hat gerade nicht geklappt. Versuch es noch einmal oder <a href="%M">sende sie per E-Mail</a> an hello@anatomify.app.',
+    e_net: 'Keine Verbindung zum Server. Versuch es noch einmal oder <a href="%M">sende sie per E-Mail</a> an hello@anatomify.app.',
+  },
+};
+AMB.pt = {
+  courses: ['Medicina', 'Enfermagem', 'Fisioterapia', 'Odontologia', 'Biomedicina', 'Educação Física', 'Nutrição', 'Farmácia'],
+  e_fill: 'Preencha: ', e_name: 'nome', e_email: 'e-mail válido', e_course: 'curso', sending: 'Enviando…',
+  e_rate: 'Recebemos várias inscrições daqui em pouco tempo. Tente de novo daqui a pouco ou <a href="%M">envie por e-mail</a>.',
+  e_fail: 'Não conseguimos enviar agora. Tente de novo ou <a href="%M">envie por e-mail</a> para hello@anatomify.app.',
+  e_net: 'Sem conexão com o servidor. Tente de novo ou <a href="%M">envie por e-mail</a> para hello@anatomify.app.',
+};
+Object.keys(AMB).forEach(l => { if (T[l]) Object.assign(T[l], AMB[l]); });
+const ORD = { pt: n => n + 'º', es: n => n + 'º', it: n => n + 'º', en: n => n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n] || 'th'), fr: n => n === 1 ? '1re' : n + 'e', de: n => n + '.' };
+
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
@@ -378,6 +506,8 @@ async function refineByCountry() {
 const PT = {};
 $$('[data-t]').forEach(el => { PT[el.dataset.t] = el.textContent; });
 $$('[data-th]').forEach(el => { PT[el.dataset.th] = el.innerHTML; });
+$$('[data-tp]').forEach(el => { PT[el.dataset.tp] = el.placeholder; });
+$$('[data-ta]').forEach(el => { PT[el.dataset.ta] = el.getAttribute('aria-label'); });
 
 const APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 1.43c0 1.14-.49 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.21-2.98.8-.94 2.14-1.64 3.25-1.68.03.13.05.28.05.43zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8C3.96 18.38 2.92 15.57 2.92 12.92c0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.68.95 3.6.95.87 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45z"/></svg>';
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00C3FF" d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#FFC400" d="M16.8 8.6 13.4 12l3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2z"/><path fill="#00E07A" d="M3.6 1.8c.4-.2.9-.2 1.3.1l11.9 6.7L13.4 12z"/><path fill="#FF3A44" d="M13.4 12l3.4 3.4-11.9 6.7c-.4.3-.9.3-1.3.1z"/></svg>';
@@ -402,6 +532,12 @@ function apply(lang) {
     el.textContent = get(k);
   });
   $$('[data-th]').forEach(el => { el.innerHTML = get(el.dataset.th); });
+  $$('[data-tp]').forEach(el => { el.placeholder = get(el.dataset.tp); });
+  $$('[data-ta]').forEach(el => { el.setAttribute('aria-label', get(el.dataset.ta)); });
+  $$('option[data-sem]').forEach(o => { o.textContent = (ORD[lang] || ORD.pt)(+o.dataset.sem); });
+  const dl = document.getElementById('courses');
+  if (dl) dl.innerHTML = (AMB[lang] || AMB.pt).courses.map(c => `<option value="${c}">`).join('');
+  $$('[data-amb-link]').forEach(a => { a.href = lang === 'pt' ? '/embaixador/' : `/embaixador/?lang=${lang}`; });
   $$('[data-legal]').forEach(a => { a.href = `/${a.dataset.legal}?lang=${lang}`; });
   $$('img[data-screen]').forEach(img => { img.src = `assets/screens/${lang}/${img.dataset.screen}.webp`; });
   const nf = new Intl.NumberFormat(NUM[lang]);
@@ -516,7 +652,7 @@ if (location.hash === '#quero-ser-embaixador') setTimeout(openApply, 300);
 
 function mailtoFallback(d) {
   const lines = [
-    ['Nome', d.name], ['Instagram', d.instagram && '@' + d.instagram], ['E-mail', d.email], ['WhatsApp', d.whatsapp],
+    ['Nome', d.name], ['Instagram', d.instagram && '@' + d.instagram], ['E-mail', d.email], ['Número', d.whatsapp],
     ['TikTok', d.tiktok && '@' + d.tiktok], ['Curso', d.course], ['Faculdade', d.university], ['Período', d.semester],
     ['Seguidores', d.followers], ['Mensagem', d.message],
   ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
@@ -531,23 +667,23 @@ if (form) form.addEventListener('submit', async e => {
   Object.keys(d).forEach(k => { d[k] = String(d[k] || '').trim(); });
   d.instagram = d.instagram.replace(/^@+/, '');
   d.tiktok = d.tiktok.replace(/^@+/, '');
+  const A = AMB[lang] || AMB.pt;
   const missing = [];
-  if (d.name.length < 2) missing.push('nome');
+  if (d.name.length < 2) missing.push(A.e_name);
   if (d.instagram.length < 2) missing.push('Instagram');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) missing.push('e-mail válido');
-  if (d.course.length < 2) missing.push('curso');
-  if (missing.length) { showErr('Preencha: ' + missing.join(', ') + '.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) missing.push(A.e_email);
+  if (d.course.length < 2) missing.push(A.e_course);
+  if (missing.length) { showErr(A.e_fill + missing.join(', ') + '.'); return; }
   const btn = form.querySelector('button[type="submit"]');
   const label = btn.textContent;
-  btn.disabled = true; btn.textContent = 'Enviando…';
+  btn.disabled = true; btn.textContent = A.sending;
   try {
     const r = await fetch(APPLY_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, lang }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.ok) { form.reset(); showStep('done'); return; }
-    if (r.status === 429) showErr('Recebemos várias inscrições daqui em pouco tempo. Tente de novo daqui a pouco ou <a href="' + mailtoFallback(d) + '">envie por e-mail</a>.');
-    else showErr('Não conseguimos enviar agora. Tente de novo ou <a href="' + mailtoFallback(d) + '">envie por e-mail</a> para hello@anatomify.app.');
+    showErr((r.status === 429 ? A.e_rate : A.e_fail).replace('%M', mailtoFallback(d)));
   } catch (err) {
-    showErr('Sem conexão com o servidor. Tente de novo ou <a href="' + mailtoFallback(d) + '">envie por e-mail</a> para hello@anatomify.app.');
+    showErr(A.e_net.replace('%M', mailtoFallback(d)));
   } finally {
     btn.disabled = false; btn.textContent = label;
   }

@@ -37,7 +37,7 @@
       <a href="#como-funciona" data-t="nav_how">Como funciona</a>
       <a href="#sistemas" data-t="nav_sys">Sistemas</a>
       <a href="#patentes" data-t="nav_ranks">Patentes</a>
-      <a href="#embaixadores" data-t="nav_amb" class="pt-only">Embaixadores</a>
+      <a href="#embaixadores" data-t="nav_amb">Embaixadores</a>
       <a href="#duvidas" data-t="nav_faq">Dúvidas</a>
     </nav>
     <label class="lang"><span class="sr" data-t="lang_label">Idioma</span><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -185,24 +185,24 @@
   </div>
 </section>
 
-<section class="amb pt-only" id="embaixadores">
+<section class="amb" id="embaixadores">
   <div class="wrap amb-in">
     <img class="amb-img" src="assets/brainy/super.webp" alt="" loading="lazy">
     <div>
-      <h2>Cria conteúdo de saúde? Seja embaixador do Anatomify.</h2>
-      <p class="lead">Para estudantes e criadores da área da saúde que querem indicar o app para quem os acompanha.</p>
+      <h2 data-t="amb_h">Cria conteúdo de saúde? Seja embaixador do Anatomify.</h2>
+      <p class="lead" data-t="amb_sub">Para estudantes e criadores da área da saúde que querem indicar o app para quem os acompanha.</p>
       <ul class="perks">
-        <li>Anatomify+ grátis durante o programa</li>
-        <li>Um código só seu, com 10% de desconto no plano anual para o seu público</li>
-        <li>Um pagamento por cada assinatura anual ativada com o seu código</li>
-        <li>Sem mínimo de posts e sem exclusividade</li>
-        <li>Um painel para acompanhar suas indicações mês a mês</li>
+        <li data-t="amb_p1">Anatomify+ grátis durante o programa</li>
+        <li data-t="amb_p2">Um código só seu, com 10% de desconto no plano anual para o seu público</li>
+        <li data-t="amb_p3">Um pagamento por cada assinatura anual ativada com o seu código</li>
+        <li data-t="amb_p4">Sem mínimo de posts e sem exclusividade</li>
+        <li data-t="amb_p5">Um painel para acompanhar suas indicações mês a mês</li>
       </ul>
       <div class="amb-cta">
-        <button class="btn light" type="button" data-open-apply>Quero ser embaixador</button>
-        <a class="btn line" href="/embaixador/">Já sou embaixador</a>
+        <button class="btn light" type="button" data-open-apply data-t="amb_cta">Quero ser embaixador</button>
+        <a class="btn line" href="/embaixador/" data-amb-link data-t="amb_login">Já sou embaixador</a>
       </div>
-      <p class="amb-note">Dúvidas? Mande uma mensagem no Instagram <a href="https://www.instagram.com/anatomifyapp/" rel="noopener">@anatomifyapp</a></p>
+      <p class="amb-note"><span data-t="amb_note">Dúvidas? Mande uma mensagem no Instagram</span> <a href="https://www.instagram.com/anatomifyapp/" rel="noopener">@anatomifyapp</a></p>
     </div>
   </div>
 </section>
@@ -245,7 +245,7 @@
       <a href="/terms?lang=pt" data-legal="terms" data-t="ft_terms">Termos</a>
       <a href="/support?lang=pt" data-legal="support" data-t="ft_support">Suporte</a>
       <a href="https://www.instagram.com/anatomifyapp/" rel="noopener">Instagram</a>
-      <a href="/embaixador/" class="pt-only">Área do embaixador</a>
+      <a href="/embaixador/" data-amb-link data-t="foot_amb">Área do embaixador</a>
       <a href="mailto:hello@anatomify.app">hello@anatomify.app</a>
     </nav>
     <p class="copy" data-t="ft_copy">© 2026 Anatomify. Feito em Recife.</p>
@@ -254,35 +254,35 @@
 
 <dialog class="modal" id="apply" aria-labelledby="apply-h">
   <div class="modal-in">
-    <button class="x" type="button" data-close aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <button class="x" type="button" data-close aria-label="Fechar" data-ta="close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <div data-step="form">
-      <h2 id="apply-h">Quero ser embaixador</h2>
-      <p class="lead">Conta um pouco sobre você. A gente lê cada inscrição e responde pelo e-mail ou Instagram que você deixar aqui.</p>
+      <h2 id="apply-h" data-t="amb_cta">Quero ser embaixador</h2>
+      <p class="lead" data-t="f_lead">Conta um pouco sobre você. A gente lê cada inscrição e responde pelo e-mail ou Instagram que você deixar aqui.</p>
       <form class="form" id="apply-form" novalidate>
-        <label class="full">Nome completo<input name="name" autocomplete="name" required maxlength="120"></label>
-        <label class="at">Instagram<input name="instagram" autocomplete="off" autocapitalize="off" required maxlength="60" placeholder="seuperfil"></label>
-        <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
-        <label>Curso<input name="course" list="courses" required maxlength="120" placeholder="Medicina"></label>
-        <label><span>Faculdade <small>(opcional)</small></span><input name="university" maxlength="160" placeholder="UPE, UFPE…"></label>
-        <label><span>Período <small>(opcional)</small></span><select name="semester"><option value="">Selecione</option><option>1º</option><option>2º</option><option>3º</option><option>4º</option><option>5º</option><option>6º</option><option>7º</option><option>8º</option><option>9º</option><option>10º</option><option>11º</option><option>12º</option><option>Já me formei</option></select></label>
-        <label><span>Seguidores no Instagram <small>(opcional)</small></span><select name="followers"><option value="">Selecione</option><option>Até 1 mil</option><option>1 a 5 mil</option><option>5 a 10 mil</option><option>10 a 50 mil</option><option>50 a 100 mil</option><option>Mais de 100 mil</option></select></label>
-        <label><span>WhatsApp <small>(opcional)</small></span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40" placeholder="(81) 9…"></label>
-        <label class="at"><span>TikTok <small>(opcional)</small></span><input name="tiktok" autocomplete="off" autocapitalize="off" maxlength="60"></label>
-        <label class="full"><span>Por que você quer ser embaixador? <small>(opcional)</small></span><textarea name="message" maxlength="1500"></textarea></label>
+        <label class="full"><span data-t="f_name">Nome completo</span><input name="name" autocomplete="name" required maxlength="120"></label>
+        <label class="at"><span>Instagram</span><input name="instagram" autocomplete="off" autocapitalize="off" required maxlength="60" placeholder="seuperfil" data-tp="f_ig_ph"></label>
+        <label><span data-t="f_email">E-mail</span><input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+        <label><span data-t="f_course">Curso</span><input name="course" list="courses" required maxlength="120" placeholder="Medicina" data-tp="f_course_ph"></label>
+        <label><span data-th="f_uni">Faculdade <small>(opcional)</small></span><input name="university" maxlength="160" placeholder="UPE, UFPE…" data-tp="f_uni_ph"></label>
+        <label><span data-th="f_sem">Período <small>(opcional)</small></span><select name="semester"><option value="" data-t="f_pick">Selecione</option><option value="1º" data-sem="1">1º</option><option value="2º" data-sem="2">2º</option><option value="3º" data-sem="3">3º</option><option value="4º" data-sem="4">4º</option><option value="5º" data-sem="5">5º</option><option value="6º" data-sem="6">6º</option><option value="7º" data-sem="7">7º</option><option value="8º" data-sem="8">8º</option><option value="9º" data-sem="9">9º</option><option value="10º" data-sem="10">10º</option><option value="11º" data-sem="11">11º</option><option value="12º" data-sem="12">12º</option><option value="Já me formei" data-t="f_grad">Já me formei</option></select></label>
+        <label><span data-th="f_fol">Seguidores no Instagram <small>(opcional)</small></span><select name="followers"><option value="" data-t="f_pick">Selecione</option><option value="Até 1 mil" data-t="fo1">Até 1 mil</option><option value="1 a 5 mil" data-t="fo2">1 a 5 mil</option><option value="5 a 10 mil" data-t="fo3">5 a 10 mil</option><option value="10 a 50 mil" data-t="fo4">10 a 50 mil</option><option value="50 a 100 mil" data-t="fo5">50 a 100 mil</option><option value="Mais de 100 mil" data-t="fo6">Mais de 100 mil</option></select></label>
+        <label><span data-th="f_phone">Número <small>(opcional)</small></span><input name="whatsapp" type="tel" autocomplete="tel" maxlength="40" placeholder="(81) 9…" data-tp="f_phone_ph"></label>
+        <label class="at"><span data-th="f_tt">TikTok <small>(opcional)</small></span><input name="tiktok" autocomplete="off" autocapitalize="off" maxlength="60"></label>
+        <label class="full"><span data-th="f_msg">Por que você quer ser embaixador? <small>(opcional)</small></span><textarea name="message" maxlength="1500"></textarea></label>
         <label class="hp" aria-hidden="true">Site<input name="website" tabindex="-1" autocomplete="off"></label>
         <datalist id="courses"><option>Medicina</option><option>Enfermagem</option><option>Fisioterapia</option><option>Odontologia</option><option>Biomedicina</option><option>Educação Física</option><option>Nutrição</option><option>Farmácia</option></datalist>
         <div class="form-err" id="apply-err" hidden></div>
         <div class="form-foot">
-          <p>Usamos esses dados só para avaliar sua inscrição e falar com você. Veja a <a href="/privacy?lang=pt">Política de Privacidade</a>.</p>
-          <button class="btn" type="submit">Enviar inscrição</button>
+          <p><span data-t="f_priv">Usamos esses dados só para avaliar sua inscrição e falar com você. Veja a</span> <a href="/privacy?lang=pt" data-legal="privacy" data-t="f_priv_link">Política de Privacidade</a>.</p>
+          <button class="btn" type="submit" data-t="f_send">Enviar inscrição</button>
         </div>
       </form>
     </div>
     <div class="done" data-step="done" hidden>
       <img src="assets/brainy/celebrating.webp" alt="" loading="lazy">
-      <h2>Inscrição enviada!</h2>
-      <p>Obrigado! A gente vai ler com carinho e te responder pelo e-mail ou Instagram que você informou.</p>
-      <button class="btn" type="button" data-close>Fechar</button>
+      <h2 data-t="f_done_h">Inscrição enviada!</h2>
+      <p data-t="f_done">Obrigado! A gente vai ler com carinho e te responder pelo e-mail ou Instagram que você informou.</p>
+      <button class="btn" type="button" data-close data-t="close">Fechar</button>
     </div>
   </div>
 </dialog>

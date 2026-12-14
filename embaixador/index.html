@@ -22,9 +22,14 @@
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="/"><img class="brain" src="../assets/logo-brain.webp" alt="" width="40" height="34"><span>Anatomify</span></a>
-    <span class="nav-tag">Área do embaixador</span>
-    <button class="btn ghost" type="button" id="logout" hidden>Sair</button>
-    <a class="btn ghost" href="/" id="back">Voltar ao site</a>
+    <span class="nav-tag" data-t="area">Área do embaixador</span>
+    <label class="lang"><span class="sr" data-t="lang_label">Idioma</span><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+      <select id="lang">
+        <option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option><option value="it">IT</option><option value="de">DE</option>
+      </select>
+    </label>
+    <button class="btn ghost" type="button" id="logout" hidden data-t="logout">Sair</button>
+    <a class="btn ghost" href="/" id="back" data-t="back">Voltar ao site</a>
   </div>
 </header>
 
@@ -34,15 +39,15 @@
   <div class="wrap login-in">
     <div class="login-art" aria-hidden="true"><div class="sun"></div><img src="../assets/brainy/super.webp" alt=""></div>
     <form class="card login-card" id="login-form" novalidate>
-      <h1>Área do embaixador</h1>
-      <p class="lead">Entre com o usuário e a senha que a equipe do Anatomify te enviou.</p>
-      <label>Usuário<input name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
-      <label>Senha
+      <h1 data-t="area">Área do embaixador</h1>
+      <p class="lead" data-t="login_lead">Entre com o usuário e a senha que a equipe do Anatomify te enviou.</p>
+      <label><span data-t="user">Usuário</span><input name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+      <label><span data-t="pass">Senha</span>
         <span class="pw"><input name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="../assets/show.webp" alt="" width="22" height="22"></button></span>
       </label>
       <p class="msg err" id="login-err" hidden></p>
-      <button class="btn" type="submit">Entrar</button>
-      <p class="small">Esqueceu a senha? Escreva para <a href="mailto:hello@anatomify.app">hello@anatomify.app</a>.<br>Ainda não é embaixador? <a href="/#quero-ser-embaixador">Inscreva-se</a>.</p>
+      <button class="btn" type="submit" data-t="enter">Entrar</button>
+      <p class="small"><span data-t="forgot">Esqueceu a senha? Escreva para</span> <a href="mailto:hello@anatomify.app">hello@anatomify.app</a>.<br><span data-t="notyet">Ainda não é embaixador?</span> <a href="/#quero-ser-embaixador" id="signup" data-t="signup">Inscreva-se</a>.</p>
     </form>
   </div>
 </section>
@@ -52,45 +57,45 @@
     <div class="hello">
       <div>
         <h1 id="d-hello">Olá!</h1>
-        <p class="lead" id="d-sub">Aqui você acompanha as assinaturas feitas com o seu código.</p>
+        <p class="lead" id="d-sub" data-t="d_sub">Aqui você acompanha as assinaturas feitas com o seu código.</p>
       </div>
       <div class="codebox">
-        <span class="codelabel">Seu código</span>
-        <button class="code" type="button" id="d-code" title="Copiar código">—</button>
-        <button class="btn small-btn" type="button" id="d-copylink">Copiar seu link</button>
+        <span class="codelabel" data-t="your_code">Seu código</span>
+        <button class="code" type="button" id="d-code" title="Copiar código" data-tt="copy_code">—</button>
+        <button class="btn small-btn" type="button" id="d-copylink" data-t="copy_link">Copiar seu link</button>
       </div>
     </div>
 
     <dl class="kpis">
-      <div><dt id="k-subs">0</dt><dd>assinaturas anuais com o seu código</dd></div>
-      <div><dt id="k-due">R$ 0</dt><dd>a receber</dd></div>
-      <div><dt id="k-paid">R$ 0</dt><dd>já recebido</dd></div>
+      <div><dt id="k-subs">0</dt><dd data-t="k_subs">assinaturas anuais com o seu código</dd></div>
+      <div><dt id="k-due">R$ 0</dt><dd data-t="k_due">a receber</dd></div>
+      <div><dt id="k-paid">R$ 0</dt><dd data-t="k_paid">já recebido</dd></div>
       <div class="next"><dt id="k-next">—</dt><dd id="k-next-l">próximo pagamento</dd></div>
     </dl>
 
     <div class="grid2">
       <div class="card">
-        <h2>Assinaturas por mês</h2>
+        <h2 data-t="per_month">Assinaturas por mês</h2>
         <div class="bars" id="bars" role="img" aria-label="Assinaturas por mês"></div>
-        <p class="empty" id="empty" hidden>Assim que alguém assinar o plano anual com o seu código, aparece aqui.</p>
+        <p class="empty" id="empty" hidden data-t="empty">Assim que alguém assinar o plano anual com o seu código, aparece aqui.</p>
       </div>
       <div class="card rules">
-        <h2>Como funciona o pagamento</h2>
+        <h2 data-t="how_pay">Como funciona o pagamento</h2>
         <ul>
           <li id="r-fee">Cada assinatura anual paga com o seu código vale um pagamento único.</li>
-          <li>Dia 15: fechamos as assinaturas do mês anterior. Dia 20: pagamento por PIX ou transferência.</li>
-          <li>A Apple repassa os valores com atraso, então uma assinatura de outubro entra no pagamento de dezembro.</li>
-          <li>Reembolsos e transações inválidas são descontados na conferência do dia 15.</li>
+          <li data-t="r2">Dia 15: fechamos as assinaturas do mês anterior. Dia 20: pagamento por PIX ou transferência.</li>
+          <li data-t="r3">A Apple repassa os valores com atraso, então uma assinatura de outubro entra no pagamento de dezembro.</li>
+          <li data-t="r4">Reembolsos e transações inválidas são descontados na conferência do dia 15.</li>
         </ul>
         <p class="small" id="r-term" hidden></p>
       </div>
     </div>
 
     <div class="card">
-      <h2>Mês a mês</h2>
+      <h2 data-t="by_month">Mês a mês</h2>
       <div class="scroll">
         <table class="months">
-          <thead><tr><th>Mês</th><th>Assinaturas</th><th>Valor</th><th>Pagamento</th></tr></thead>
+          <thead><tr><th data-t="th_m">Mês</th><th data-t="th_s">Assinaturas</th><th data-t="th_v">Valor</th><th data-t="th_p">Pagamento</th></tr></thead>
           <tbody id="t-months"></tbody>
         </table>
       </div>
@@ -98,21 +103,21 @@
 
     <div class="grid2">
       <div class="card">
-        <h2>Últimas assinaturas</h2>
+        <h2 data-t="recent">Últimas assinaturas</h2>
         <ul class="recent" id="recent"></ul>
-        <p class="empty" id="recent-empty">Nenhuma assinatura com o seu código ainda.</p>
+        <p class="empty" id="recent-empty" data-t="recent_empty">Nenhuma assinatura com o seu código ainda.</p>
       </div>
       <div class="card">
-        <h2>Seu link de divulgação</h2>
-        <p class="small">Quem abrir este link no iPhone já cai na tela de resgate do código na App Store.</p>
-        <div class="linkbox"><code id="d-link">—</code><button class="btn small-btn" type="button" id="d-copylink2">Copiar</button></div>
+        <h2 data-t="link_h">Seu link de divulgação</h2>
+        <p class="small" data-t="link_d">Quem abrir este link no iPhone já cai na tela de resgate do código na App Store.</p>
+        <div class="linkbox"><code id="d-link">—</code><button class="btn small-btn" type="button" id="d-copylink2" data-t="copy">Copiar</button></div>
         <details class="pwchange">
-          <summary>Trocar minha senha</summary>
+          <summary data-t="pw_h">Trocar minha senha</summary>
           <form id="pw-form" novalidate>
-            <label>Senha atual<span class="pw"><input name="old" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="../assets/show.webp" alt="" width="22" height="22"></button></span></label>
-            <label><span>Nova senha <small>(mínimo 8 caracteres)</small></span><span class="pw"><input name="new" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="../assets/show.webp" alt="" width="22" height="22"></button></span></label>
+            <label><span data-t="pw_old">Senha atual</span><span class="pw"><input name="old" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="../assets/show.webp" alt="" width="22" height="22"></button></span></label>
+            <label><span data-th="pw_new">Nova senha <small>(mínimo 8 caracteres)</small></span><span class="pw"><input name="new" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Mostrar senha" data-toggle-pw><img src="../assets/show.webp" alt="" width="22" height="22"></button></span></label>
             <p class="msg" id="pw-msg" hidden></p>
-            <button class="btn" type="submit">Salvar nova senha</button>
+            <button class="btn" type="submit" data-t="pw_save">Salvar nova senha</button>
           </form>
         </details>
       </div>
@@ -128,12 +133,12 @@
   <div class="wrap foot-in">
     <a class="logo" href="/"><img class="brain" src="../assets/logo-brain.webp" alt="" width="40" height="34" loading="lazy"><span>Anatomify</span></a>
     <nav class="foot-links" aria-label="Links">
-      <a href="/privacy?lang=pt">Privacidade</a>
-      <a href="/terms?lang=pt">Termos</a>
-      <a href="/support?lang=pt">Suporte</a>
+      <a href="/privacy?lang=pt" data-legal="privacy" data-t="f_priv">Privacidade</a>
+      <a href="/terms?lang=pt" data-legal="terms" data-t="f_terms">Termos</a>
+      <a href="/support?lang=pt" data-legal="support" data-t="f_sup">Suporte</a>
       <a href="mailto:hello@anatomify.app">hello@anatomify.app</a>
     </nav>
-    <p class="copy">© 2026 Anatomify. Feito em Recife.</p>
+    <p class="copy" data-t="made">© 2026 Anatomify. Feito em Recife.</p>
   </div>
 </footer>
 
