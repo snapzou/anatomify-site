@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Anatomify 3D – teste de desempenho</title>
-<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Protótipo de visualizador 3D do corpo humano para medir desempenho no celular. Mostra o modelo anatômico por sistema, com contador de quadros por segundo, toque para ver o nome da estrutura e um modo de prática com a peça destacada e o resto translúcido.">
 <style>
   *{box-sizing:border-box;margin:0}
   html,body{height:100%;overflow:hidden;background:#FDF8E1;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;color:#111;-webkit-tap-highlight-color:transparent}
@@ -40,7 +40,7 @@
   <div id="chips"></div>
   <div class="row">
     <button class="q" data-q="2">Resolução alta</button><button class="q" data-q="1.5">Média</button><button class="q" data-q="1">Baixa</button>
-    <button id="fadeKind">Esmaecer: transparente</button>
+    <button id="batch">Blocos: ligado</button>
   </div>
   <div class="row">
     <button id="mExplore">Explore</button>
@@ -52,6 +52,6 @@
   <div class="row ex"><button id="iso">Isolar / voltar</button><button id="clear">Limpar seleção</button></div>
   <div class="row pr"><button class="dark" id="next">Próxima estrutura →</button></div>
 </div>
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
