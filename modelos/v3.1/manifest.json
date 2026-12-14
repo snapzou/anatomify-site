@@ -1,0 +1,78 @@
+{
+ "version": "3.1",
+ "date": "2026-12-14",
+ "license": "CC BY-SA 4.0",
+ "base": "https://anatomify.app/modelos/v3.1/",
+ "systems": {
+  "cardiovascular": {
+   "file": "glb/cardiovascular.glb",
+   "bytes": 2389236,
+   "sha256": "223e5bea927f8ad496ebbc32ac583f14cb131a5d389bab2dead9855769d09e65"
+  },
+  "digestive": {
+   "file": "glb/digestive.glb",
+   "bytes": 749724,
+   "sha256": "afb803e955656e3b030de95d0c5841bd1a0372a246fa58976b51ec0ee7c0ff06"
+  },
+  "endocrine": {
+   "file": "glb/endocrine.glb",
+   "bytes": 60476,
+   "sha256": "7fd5363b96783f622db534a44c3a79983bcdf7cf7dc2d23789ca0f18e4d649c4"
+  },
+  "integumentary": {
+   "file": "glb/integumentary.glb",
+   "bytes": 134660,
+   "sha256": "8c114e0d5e2eec58862f9c147af1cfccdd42ca992108965e77ee930e21afd5b3"
+  },
+  "joints": {
+   "file": "glb/joints.glb",
+   "bytes": 1407024,
+   "sha256": "b3ae02836886a2e8aeb0cd6ae5ce59e3eb0cea57b490fb15094e460b42ac5312"
+  },
+  "lymphatic": {
+   "file": "glb/lymphatic.glb",
+   "bytes": 448680,
+   "sha256": "6fe8c6eb50c5d41d453d887b1a4a1f4073bcd5748e3bbedf11d8ae7f62f10795"
+  },
+  "muscular": {
+   "file": "glb/muscular.glb",
+   "bytes": 5040668,
+   "sha256": "21751c543e311b1ab028b2a8c9a5682ef1056037761b2aebd7d5a740d8e6c82d"
+  },
+  "nervous": {
+   "file": "glb/nervous.glb",
+   "bytes": 2356740,
+   "sha256": "e1b9978b3bf4aedc2f3278d516ab8b9f9fe75bc3e04f451b09265c08d4a242fa"
+  },
+  "reproductive": {
+   "file": "glb/reproductive.glb",
+   "bytes": 57028,
+   "sha256": "a593f7b3b1c342dea684f9834937733193304f817f92a21bbfaccdef25b04eb4"
+  },
+  "respiratory": {
+   "file": "glb/respiratory.glb",
+   "bytes": 688844,
+   "sha256": "cabdec22bd201d2b5afd80920306f4a62f66b00af19cb7a4561521051c960786"
+  },
+  "sensory": {
+   "file": "glb/sensory.glb",
+   "bytes": 622128,
+   "sha256": "20b4a9066db58609a8dd1ddcd4d9e6db30026ce08eb1ef64d4998f8d1e7fe562"
+  },
+  "skeletal": {
+   "file": "glb/skeletal.glb",
+   "bytes": 1952180,
+   "sha256": "ce529b16811288a7cc7970cfbdf8c9c884337357fab3ad85c465ce142e73664e"
+  },
+  "skin": {
+   "file": "glb/skin.glb",
+   "bytes": 107960,
+   "sha256": "28f2d1c883fa378c0b4419d13e3a918b1bbcdde3b45d350439978ab0486ce2b8"
+  },
+  "urinary": {
+   "file": "glb/urinary.glb",
+   "bytes": 62008,
+   "sha256": "7881cab036e4a75bc79ab47b78a111aa0ac1740e88663430c65f4d952ece10c8"
+  }
+ }
+}

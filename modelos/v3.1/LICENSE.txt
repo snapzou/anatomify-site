@@ -1,0 +1,14 @@
+Licença dos modelos 3D deste pacote (arquivos .glb da pasta glb):
+
+Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0)
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+Texto legal completo:
+https://creativecommons.org/licenses/by-sa/4.0/legalcode.pt
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Resumo (não substitui o texto legal):
+https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+
+Autores e obras originais: ver CREDITOS.md.
+Alterações feitas sobre as obras originais: ver MUDANCAS.md.
