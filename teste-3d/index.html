@@ -18,7 +18,7 @@
   button.dark{background:#000;color:#fff}
   #chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}
   .chip{white-space:nowrap;font-weight:500;padding:6px 10px}
-  .chip.on{background:#FFD84D}
+  .chip.on,.q.on{background:#FFD84D}
   .bottom{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:center}
   #nameBox{background:#fff;border-radius:18px;padding:12px 16px;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.12);max-width:100%}
   #name{font-weight:700;font-size:18px}
@@ -38,6 +38,10 @@
     <button id="pAll">Todos (sem pele)</button>
   </div>
   <div id="chips"></div>
+  <div class="row">
+    <button class="q" data-q="2">Resolução alta</button><button class="q" data-q="1.5">Média</button><button class="q" data-q="1">Baixa</button>
+    <button id="fadeKind">Esmaecer: transparente</button>
+  </div>
   <div class="row">
     <button id="mExplore">Explore</button>
     <button id="mPractice">Pratique (teste)</button>
