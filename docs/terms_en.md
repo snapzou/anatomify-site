@@ -1,6 +1,6 @@
 # TERMS OF USE — ANATOMIFY
 
-**Last updated:** September 17, 2026
+**Last updated:** December 15, 2026
 
 ## 1. Acceptance of terms
 
@@ -63,6 +63,8 @@ Non-compliance may lead to account suspension or deletion, without prior notice,
 **6.3.** No part of these Terms grants you any rights over our intellectual property, except the limited, personal, non-transferable, and revocable right to use the application according to these Terms.
 
 **6.4.** User testimonials and images used in the application (such as on the "Join the team" screen) are used with the consent of the people portrayed.
+
+**6.5.** The 3D models shown in the app are licensed under Creative Commons Attribution-ShareAlike 4.0 International and may be copied, modified and redistributed under the terms of that license. The restrictions in these Terms of Use on copying, extraction and redistribution do not apply to the 3D models. Credits, license and files: https://anatomify.app/modelos/
 
 ## 7. Content you submit
 

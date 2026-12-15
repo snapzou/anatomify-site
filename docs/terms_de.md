@@ -1,6 +1,6 @@
 # NUTZUNGSBEDINGUNGEN — ANATOMIFY
 
-**Letzte Aktualisierung:** 17. September 2026
+**Letzte Aktualisierung:** 15. Dezember 2026
 
 ## 1. Annahme der Bedingungen
 
@@ -63,6 +63,8 @@ Verstöße können ohne Vorankündigung zur Konto-Sperrung oder -Löschung sowie
 **6.3.** Kein Teil dieser Bedingungen räumt dir Rechte an unserem geistigen Eigentum ein, außer dem beschränkten, persönlichen, nicht übertragbaren und widerruflichen Recht, die App gemäß diesen Bedingungen zu nutzen.
 
 **6.4.** In der App verwendete Testimonials und Bilder von Nutzern (wie im Bildschirm „Team beitreten") werden mit Einwilligung der abgebildeten Personen genutzt.
+
+**6.5.** Die in der App gezeigten 3D-Modelle stehen unter der Lizenz Creative Commons Namensnennung - Weitergabe unter gleichen Bedingungen 4.0 International und dürfen nach deren Bedingungen kopiert, verändert und weitergegeben werden. Die Einschränkungen dieser Nutzungsbedingungen zum Kopieren, Extrahieren und Weitergeben gelten nicht für die 3D-Modelle. Hinweise, Lizenz und Dateien: https://anatomify.app/modelos/
 
 ## 7. Von dir eingereichte Inhalte
 
